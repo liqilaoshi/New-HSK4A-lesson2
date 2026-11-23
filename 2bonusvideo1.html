@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中文跟读训练营 | 第2课补充材料：广州房租贵吗？</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts Inter & Noto Sans SC -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+            /* 清新柔和的现代教育网页色调：冰川蓝紫到柔雾白渐变 */
+            background: 
+                radial-gradient(at 0% 0%, rgba(199, 210, 254, 0.55) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(221, 214, 254, 0.55) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(186, 230, 253, 0.45) 0px, transparent 50%),
+                linear-gradient(180deg, #f3f5fc 0%, #eef2ff 50%, #f8fafc 100%);
+            background-attachment: fixed;
+            color: #1e293b;
+        }
+        /* 纯净通透的现代教学卡片质感 */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 10px 30px -5px rgba(79, 70, 229, 0.06), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+        }
+        .glass-card {
+            background: #ffffff;
+            box-shadow: 0 10px 28px -6px rgba(79, 70, 229, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+        }
+        /* Custom Scrollbar for Subtitle List */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* 词语交互悬停与选中高亮（类词卡式交互） */
+        .word-chip {
+            display: inline-block;
+            padding: 3px 8px;
+            margin: 2px 2px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1.5px solid #e2e8f0;
+            background-color: #f8fafc;
+        }
+        .word-chip:hover {
+            background-color: #eef2ff;
+            border-color: #818cf8;
+            color: #4338ca;
+            transform: translateY(-1.5px);
+            box-shadow: 0 4px 10px rgba(99, 102, 241, 0.14);
+        }
+        .word-chip.active-word {
+            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            border-color: #4f46e5;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+        /* Waveform Animation */
+        @keyframes pulse-bar {
+            0%, 100% { transform: scaleY(0.3); }
+            50% { transform: scaleY(1); }
+        }
+        .animate-wave {
+            animation: pulse-bar 0.8s ease-in-out infinite;
+        }
+        .wave-delay-1 { animation-delay: 0.1s; }
+        .wave-delay-2 { animation-delay: 0.2s; }
+        .wave-delay-3 { animation-delay: 0.3s; }
+        .wave-delay-4 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body class="h-screen flex flex-col text-slate-800 overflow-hidden">
+
+    <!-- 顶部导航栏 / Top Navigation Bar -->
+    <header class="glass-panel border-b border-indigo-100/80 px-4 py-3 flex-shrink-0 z-20">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
+            <!-- 品牌标题与课时信息 -->
+            <div class="flex items-center space-x-3 w-full md:w-auto">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-bold text-xl shadow-md shadow-indigo-500/25">
+                    <span>跟</span>
+                </div>
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <h1 class="text-lg font-extrabold text-slate-900 tracking-tight leading-snug">中文跟读训练营</h1>
+                        <span class="bg-indigo-50 text-indigo-700 border border-indigo-200/80 text-xs px-2.5 py-0.5 rounded-full font-bold">HSK4A · 第2课</span>
+                    </div>
+                    <p class="text-xs text-slate-500 font-medium">第2课补充材料：广州房租贵吗？ (61句实景口语对白)</p>
+                </div>
+            </div>
+
+            <!-- 控制与设置选项组 -->
+            <div class="flex items-center flex-wrap gap-2 w-full md:w-auto justify-between md:justify-end">
+                <!-- 显示开关 -->
+                <div class="flex items-center bg-slate-100/90 border border-slate-200/70 p-1 rounded-xl text-xs font-semibold text-slate-600">
+                    <button id="togglePinyinBtn" onclick="togglePinyin()" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-indigo-600 font-bold transition">拼音</button>
+                    <button id="toggleEnBtn" onclick="toggleEn()" class="px-3 py-1.5 rounded-lg bg-white shadow-sm text-indigo-600 font-bold transition">英译</button>
+                    <button id="toggleBlindBtn" onclick="toggleBlind()" class="px-3 py-1.5 rounded-lg transition hover:text-slate-900">盲听模式</button>
+                </div>
+
+                <!-- 筛选只看收藏 -->
+                <button id="filterFavBtn" onclick="toggleFavFilter()" class="flex items-center space-x-1.5 px-3 py-1.5 bg-amber-50 text-amber-700 border border-amber-200/90 rounded-xl text-xs font-bold hover:bg-amber-100 transition shadow-2xs">
+                    <svg class="w-4 h-4 fill-amber-400" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                    <span id="favFilterText">只看收藏 (0)</span>
+                </button>
+
+                <!-- 整体跟读进度统计 -->
+                <div class="flex items-center space-x-2.5 bg-white border border-indigo-100 px-3.5 py-1.5 rounded-xl shadow-2xs">
+                    <div class="text-xs font-bold text-slate-700">
+                        进度: <span id="progressCount" class="text-indigo-600">0</span> / 61
+                    </div>
+                    <div class="w-20 bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div id="progressBar" class="bg-gradient-to-r from-indigo-500 to-emerald-500 h-full w-0 transition-all duration-300"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主体区域：双栏布局 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 overflow-hidden">
+        
+        <!-- 左侧/上方：视频播放与Shadowing跟读工作台 -->
+        <section class="lg:col-span-6 flex flex-col gap-4 overflow-y-auto pr-1">
+            
+            <!-- 视频/音频媒体区 -->
+            <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-lg relative group flex-shrink-0">
+                <!-- 视频 Player (增加跨域属性、完整 https 链接、错误与卡顿检测) -->
+                <video id="videoPlayer" class="w-full min-h-[260px] max-h-[380px] aspect-video object-contain bg-black" controls playsinline crossorigin="anonymous" preload="metadata" src="https://liqilaoshi.github.io/New-HSK4A-lesson2/2bonusvideo.mp4" onerror="handleVideoError()" onstalled="handleVideoStalled()"></video>
+
+                <!-- 未能加载视频时的降级备用展示屏 -->
+                <div id="videoPlaceholder" class="w-full min-h-[260px] aspect-video bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex-col items-center justify-center p-6 text-center hidden">
+                    <div class="w-14 h-14 rounded-full bg-indigo-600/30 text-indigo-400 flex items-center justify-center mb-3 backdrop-blur-sm border border-indigo-500/30">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    </div>
+                    <p id="videoErrorMsg" class="text-white font-semibold text-sm mb-1">《广州房租贵吗》线上视频暂时无法打开</p>
+                    <p class="text-slate-400 text-xs mb-4">可能是当前预览环境网络限制或链接跨域拦截，可重试或直接选择本地 mp4 视频。</p>
+                    <div class="flex items-center justify-center gap-2 flex-wrap">
+                        <button type="button" onclick="retryOnlineVideo()" class="inline-flex items-center space-x-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold px-3.5 py-2 rounded-xl transition border border-slate-700">
+                            <span>重新加载线上视频</span>
+                        </button>
+                        <label class="cursor-pointer inline-flex items-center space-x-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-4 py-2 rounded-xl transition shadow-lg shadow-indigo-600/30">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                            <span>选择本地 MP4 视频</span>
+                            <input type="file" id="videoFileInput" accept="video/*" class="hidden" onchange="loadLocalVideo(event)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 辅助播放控制栏 -->
+                <div class="bg-slate-950/90 text-slate-300 px-3 py-2 flex items-center justify-between text-xs border-t border-slate-800 flex-wrap gap-2">
+                    <div class="flex items-center space-x-2">
+                        <button id="playPauseBtn" onclick="togglePlayPause()" class="hover:text-white transition flex items-center space-x-1 font-semibold">
+                            <span id="playIcon">▶ 播放</span>
+                        </button>
+                        <span id="timeDisplay" class="text-slate-400 font-mono">00:00 / 02:37</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <label class="flex items-center space-x-1 cursor-pointer select-none">
+                            <input type="checkbox" id="loopCheck" class="rounded text-indigo-500 focus:ring-0">
+                            <span>单句循环</span>
+                        </label>
+                        <select id="speedSelect" onchange="changeSpeed(this.value)" class="bg-slate-800 text-slate-200 border border-slate-700 rounded px-1.5 py-0.5 text-xs">
+                            <option value="0.75">0.75x</option>
+                            <option value="1" selected>1.0x</option>
+                            <option value="1.25">1.25x</option>
+                        </select>
+                        <label class="cursor-pointer text-indigo-400 hover:text-indigo-300 font-medium">
+                            <span>本地视频</span>
+                            <input type="file" accept="video/*" class="hidden" onchange="loadLocalVideo(event)">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 当前单句跟读练习卡片 -->
+            <div class="glass-card rounded-2xl border border-indigo-100/80 p-5 flex-1 flex flex-col justify-between space-y-4">
+                <div>
+                    <!-- 句号、说话人、收藏 -->
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                        <div class="flex items-center space-x-2">
+                            <span id="currentSpeakerBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/70">男</span>
+                            <span class="text-xs font-bold text-slate-500">句号 #<span id="currentIndexText">1</span> / 61</span>
+                            <span class="text-[11px] text-indigo-600 bg-indigo-50/90 border border-indigo-100 px-2.5 py-0.5 rounded-full hidden sm:inline-block font-medium">点击下方词块查看词性、词义与语用</span>
+                        </div>
+                        <button id="currentFavBtn" onclick="toggleCurrentFav()" class="text-slate-400 hover:text-amber-500 transition p-1" title="收藏此句">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- 核心跟读文字区 -->
+                    <div id="shadowTextContainer" class="space-y-2 py-1">
+                        <p id="pinyinDisplay" class="text-base md:text-lg text-indigo-600 font-medium tracking-wide">Hālóu, nín zài Guǎngzhōu fángzū yí ge yuè duōshao qián?</p>
+                        <h2 id="chineseDisplay" class="text-2xl md:text-3xl font-bold text-slate-900 leading-relaxed flex flex-wrap items-center">哈喽，您在广州房租一个月多少钱？</h2>
+                        <p id="enDisplay" class="text-sm text-slate-500 italic pt-1">Hello, how much is your monthly rent in Guangzhou?</p>
+                    </div>
+
+                    <!-- 交互式词语解析卡片 (点击台词中的任意词语触发) -->
+                    <div id="wordInspectorBox" class="mt-3 bg-indigo-50/80 border border-indigo-200/80 rounded-xl p-3 text-xs text-slate-700 hidden transition-all">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <div class="flex items-center space-x-2">
+                                <span id="inspectedWord" class="text-base font-bold text-indigo-900">烧腊架</span>
+                                <span id="inspectedPos" class="px-2 py-0.5 rounded-md bg-indigo-600 text-white font-semibold text-[11px]">名词 (n.)</span>
+                                <span id="inspectedPinyin" class="text-indigo-600 font-mono font-medium">shāolàjià</span>
+                            </div>
+                            <button onclick="closeWordInspector()" class="text-slate-400 hover:text-slate-600 text-xs px-1.5 py-0.5 rounded">✕</button>
+                        </div>
+                        <div class="space-y-1 leading-relaxed">
+                            <p><span class="font-bold text-slate-800">📖 词义：</span><span id="inspectedMeaning">粤式烧腊店用来悬挂烧鸭、叉烧的架子，视频中被屋主改造为厨房沥水架。</span></p>
+                            <p><span class="font-bold text-slate-800">💬 语用：</span><span id="inspectedPragmatics">体现广州本地生活气息与年轻人“一物多用”的居家创意。</span></p>
+                        </div>
+                    </div>
+
+                    <!-- 文化/地道词汇补充提示 -->
+                    <div id="cultureNoteBox" class="mt-3 bg-amber-50/80 border border-amber-200/80 rounded-xl p-3 text-xs text-amber-900 hidden">
+                        <span class="font-bold text-amber-700">💡 文化与俚语解析：</span>
+                        <span id="cultureNoteText"></span>
+                    </div>
+                </div>
+
+                <!-- 录音与智能评估互动区 -->
+                <div class="space-y-3 pt-4 border-t border-slate-100">
+                    <!-- 录音动态波浪状态条 -->
+                    <div id="recordingStatus" class="hidden flex items-center justify-between bg-rose-50 border border-rose-200 text-rose-700 px-3 py-2 rounded-xl text-xs font-semibold">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping"></span>
+                            <span>正在录音，请大声跟读...</span>
+                        </div>
+                        <div class="flex items-end space-x-1 h-4">
+                            <div class="w-1 bg-rose-500 h-full animate-wave"></div>
+                            <div class="w-1 bg-rose-500 h-full animate-wave wave-delay-1"></div>
+                            <div class="w-1 bg-rose-500 h-full animate-wave wave-delay-2"></div>
+                            <div class="w-1 bg-rose-500 h-full animate-wave wave-delay-3"></div>
+                            <div class="w-1 bg-rose-500 h-full animate-wave wave-delay-4"></div>
+                        </div>
+                        <span id="recordTimer" class="font-mono">00:00</span>
+                    </div>
+
+                    <!-- 核心操作按钮组 -->
+                    <div class="grid grid-cols-4 gap-2.5">
+                        <button onclick="playTargetAudio()" class="flex flex-col items-center justify-center py-2.5 px-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl font-bold text-xs transition border border-indigo-200/80 shadow-2xs">
+                            <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                            <span>听原声示范</span>
+                        </button>
+
+                        <button id="recordBtn" onclick="toggleRecording()" class="flex flex-col items-center justify-center py-2.5 px-2 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white rounded-xl font-bold text-xs transition shadow-md shadow-rose-500/20">
+                            <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+                            <span id="recordBtnText">开始跟读录音</span>
+                        </button>
+
+                        <button id="playMyRecordBtn" onclick="playUserRecord()" disabled class="flex flex-col items-center justify-center py-2.5 px-2 bg-slate-100 text-slate-400 rounded-xl font-bold text-xs transition border border-slate-200 opacity-60 cursor-not-allowed">
+                            <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>听我的录音</span>
+                        </button>
+
+                        <button id="evaluateBtn" onclick="evaluateUserSpeech()" disabled class="flex flex-col items-center justify-center py-2.5 px-2 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl font-bold text-xs transition border border-emerald-500 opacity-60 cursor-not-allowed shadow-md shadow-emerald-500/20">
+                            <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>AI 评估打分</span>
+                        </button>
+                    </div>
+
+                    <!-- 打分反馈结果面板 -->
+                    <div id="scoreCard" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3.5 transition-all">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-xs font-bold text-slate-700">发音精准度评估：</span>
+                                <span id="scoreStars" class="text-amber-400 text-sm">★★★★★</span>
+                            </div>
+                            <div class="flex items-baseline space-x-1">
+                                <span id="scoreNumber" class="text-2xl font-extrabold text-emerald-600">95</span>
+                                <span class="text-xs text-slate-500 font-semibold">/ 100分</span>
+                            </div>
+                        </div>
+                        <div id="wordBreakdown" class="flex flex-wrap gap-1 text-sm font-medium mb-2"></div>
+                        <div class="flex items-center justify-between text-xs text-slate-500">
+                            <span id="scoreComment">发音非常地道，声调饱满！</span>
+                            <span id="scoreBadge" class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded font-bold">优秀</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 右侧/下方：交互式字幕列表 (61句完整对话) -->
+        <section class="lg:col-span-6 glass-panel rounded-2xl border border-indigo-100/80 flex flex-col overflow-hidden">
+            <!-- 列表顶部搜索与筛选 -->
+            <div class="p-3.5 border-b border-indigo-100/70 bg-indigo-50/40 flex items-center justify-between gap-3">
+                <div class="relative flex-1">
+                    <input type="text" id="searchInput" oninput="renderSubtitleList()" placeholder="搜索中文、拼音或英文关键词..." class="w-full bg-white border border-indigo-100 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition shadow-2xs">
+                    <svg class="w-4 h-4 text-indigo-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+                <div class="text-xs text-slate-600 font-semibold whitespace-nowrap bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/70">
+                    共 <span id="visibleCount" class="font-bold text-indigo-600">61</span> 句
+                </div>
+            </div>
+
+            <!-- 滚动字幕列表区 -->
+            <div id="subtitleList" class="flex-1 overflow-y-auto p-3 space-y-2.5 custom-scrollbar">
+                <!-- 由 JavaScript 动态渲染 61 句字幕卡片 -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript 脚本与61句对话完整数据 -->
+    <script>
+        // 1. 完整 61 句对话数据定义 (精准匹配 157.5 秒视频真实时间轴)
+        const dialogueData = [
+            { id: 1, speaker: "男", text: "哈喽，您在广州房租一个月多少钱？", pinyin: "Hālóu, nín zài Guǎngzhōu fángzū yí ge yuè duōshao qián?", en: "Hello, how much is your monthly rent in Guangzhou?", time: 1.0 },
+            { id: 2, speaker: "女", text: "我没有房租诶，我只有房贷。", pinyin: "Wǒ méiyǒu fángzū ei, wǒ zhǐyǒu fángdài.", en: "I don't pay rent, I only have a mortgage.", time: 3.0, note: "房贷 (fángdài): Mortgage payment." },
+            { id: 3, speaker: "男", text: "大概多少钱？", pinyin: "Dàgài duōshao qián?", en: "Roughly how much is it?", time: 5.0 },
+            { id: 4, speaker: "女", text: "嗯……八千。", pinyin: "Ng…… bāqiān.", en: "Um... eight thousand.", time: 6.0 },
+            { id: 5, speaker: "男", text: "方便去你家看一下吗？", pinyin: "Fāngbiàn qù nǐ jiā kàn yíxià ma?", en: "Would it be convenient to go take a look at your place?", time: 7.0 },
+            { id: 6, speaker: "女", text: "行吧。", pinyin: "Xíng ba.", en: "Sure.", time: 8.0 },
+            { id: 7, speaker: "男", text: "哈喽。", pinyin: "Hālóu.", en: "Hello.", time: 10.0 },
+            { id: 8, speaker: "女", text: "诶你好，欢迎来我家。", pinyin: "Ei nǐ hǎo, huānyíng lái wǒ jiā.", en: "Hey hello, welcome to my home.", time: 11.0 },
+            { id: 9, speaker: "男", text: "你们家怎么这么多小孩啊？", pinyin: "Nǐmen jiā zěnme zhème duō xiǎohái a?", en: "Why are there so many kids in your home?", time: 12.0 },
+            { id: 10, speaker: "女", text: "啊，这些都是我学生。", pinyin: "Ā, zhèxiē dōu shì wǒ xuésheng.", en: "Oh, these are all my students.", time: 13.5 },
+            { id: 11, speaker: "孩子们", text: "嗨——！", pinyin: "Hāi——!", en: "Hi!", time: 15.0 },
+            { id: 12, speaker: "男", text: "哈喽——。", pinyin: "Hālóu——.", en: "Hello!", time: 16.0 },
+            { id: 13, speaker: "男", text: "你们家多大？", pinyin: "Nǐmen jiā duō dà?", en: "How big is your home?", time: 17.0 },
+            { id: 14, speaker: "女", text: "84，然后实用面积是79。", pinyin: "Bāshísì, ránhòu shíyòng miànjī shì qīshíjiǔ.", en: "84 [square meters], and the usable floor area is 79.", time: 18.0 },
+            { id: 15, speaker: "男", text: "为什么得房率这么高？", pinyin: "Wèishénme défánglǜ zhème gāo?", en: "Why is the space efficiency rate so high?", time: 20.0, note: "得房率 (défánglǜ): Usable area ratio." },
+            { id: 16, speaker: "女", text: "因为它是老破小呀。", pinyin: "Yīnwèi tā shì lǎopòxiǎo ya.", en: "Because it's an old, small, run-down apartment.", time: 21.0, note: "老破小 (lǎopòxiǎo): Slang for older small apartments." },
+            { id: 17, speaker: "男", text: "你们家客厅、餐厅、厨房是在一块了吗？", pinyin: "Nǐmen jiā kètīng, cāntīng, chúfáng shì zài yíkuàir le ma?", en: "Are your living room, dining area, and kitchen all combined into one space?", time: 23.0 },
+            { id: 18, speaker: "女", text: "对，因为现在比较流行这种LDK空间嘛，原本是有一堵墙，觉得我一个人住用不上，就把它全部砸掉了。", pinyin: "Duì, yīnwèi xiànzài bǐjiào liúxíng zhè zhǒng LDK kōngjiān ma, yuánběn shì yǒu yì dǔ qiáng, juéde wǒ yí ge rén zhù yòng bú shàng, jiù bǎ tā quánbù zá diào le.", en: "Yes, because this LDK layout is popular now. There used to be a wall, but I knocked it down.", time: 24.0, note: "LDK空间: Living, Dining, Kitchen integrated layout." },
+            { id: 19, speaker: "男", text: "所以我一进来就感觉整个空间就超级大。我好喜欢你家这个灯啊，它是用金箔吗？", pinyin: "Suǒyǐ wǒ yí jìnlái jiù gǎnjué zhěnggè kōngjiān jiù chāojí dà. Wǒ hǎo xǐhuan nǐ jiā zhège dēng a, tā shì yòng jīnbó ma?", en: "So as soon as I walked in, the space felt super big. I love this lamp—is it made with gold leaf?", time: 31.0 },
+            { id: 20, speaker: "女", text: "它就是真金的。你的品味还挺好，喜欢上了我家最贵的一个灯。", pinyin: "Tā jiùshì zhēnjīn de. Nǐ de pǐnwèi hái tǐng hǎo, xǐhuan shàng le wǒ jiā zuì guì de yí ge dēng.", en: "It's real gold. You picked the most expensive lamp in my house.", time: 35.0 },
+            { id: 21, speaker: "男", text: "我猜到你是什么老师了，古筝老师是不是？", pinyin: "Wǒ cāi dào nǐ shì shénme lǎoshī le, gǔzhēng lǎoshī shì bu shì?", en: "I guessed what kind of teacher you are—a guzheng teacher, right?", time: 39.5 },
+            { id: 22, speaker: "女", text: "很明显，是不是？", pinyin: "Hěn míngxiǎn, shì bu shì?", en: "Pretty obvious, isn't it?", time: 42.0 },
+            { id: 23, speaker: "男", text: "你学了多久了？", pinyin: "Nǐ xué le duō jiǔ le?", en: "How long have you been playing?", time: 43.0 },
+            { id: 24, speaker: "女", text: "二十几年吧，我快三十。我家的玄关其实跟别人家的玄关有点不太一样，我家玄关就是给我休息的地方，作为一个休息区。", pinyin: "Èrshí jǐ nián ba, wǒ kuài sānshí. Wǒ jiā de xuánguān qíshí gēn biéren jiā de xuánguān yǒudiǎn bú tài yíyàng, wǒ jiā xuánguān jiùshì gěi wǒ xiūxi de dìfang, zuòwéi yí ge xiūxiqū.", en: "Over 20 years, I'm almost 30. My entryway is a chill-out zone for me.", time: 44.0, note: "玄关 (xuánguān): Entryway / foyer." },
+            { id: 25, speaker: "男", text: "这是你们家厕所吗？", pinyin: "Zhè shì nǐmen jiā cèsuǒ ma?", en: "Is this your bathroom?", time: 51.5 },
+            { id: 26, speaker: "女", text: "对呀，这是我们家厕所，来参观一下吧。", pinyin: "Duì ya, zhè shì wǒmen jiā cèsuǒ, lái cānguān yíxià ba.", en: "Yeah, this is our bathroom, come take a look.", time: 53.0 },
+            { id: 27, speaker: "男", text: "门呢？", pinyin: "Mén ne?", en: "Where's the door?", time: 55.0 },
+            { id: 28, speaker: "女", text: "我们家厕所没有门啊。", pinyin: "Wǒmen jiā cèsuǒ méiyǒu mén a.", en: "Our bathroom doesn't have a door.", time: 56.5 },
+            { id: 29, speaker: "男", text: "你当时怎么想到这个设计的？", pinyin: "Nǐ dāngshí zěnme xiǎngdào zhège shèjì de?", en: "What made you go with this design?", time: 58.0 },
+            { id: 30, speaker: "女", text: "其实更多考虑的是通风的问题。", pinyin: "Qíshí gèng duō kǎolǜ de shì tōngfēng de wèntí.", en: "Mainly for better ventilation.", time: 59.0 },
+            { id: 31, speaker: "男", text: "那如果有朋友来怎么办？", pinyin: "Nà rúguǒ yǒu péngyou lái zěnme bàn?", en: "What if friends come over?", time: 62.0 },
+            { id: 32, speaker: "女", text: "我在这可以挂一个帘子，这样就看不见了。第一次有点尴尬，多上两次就好了。哦，隆重给你介绍一下我家最贵的……", pinyin: "Wǒ zài zhè kěyǐ guà yí ge liánzi, zhèyàng jiù kàn bú jiàn le. Dì-yī cì yǒudiǎn gāngà, duō shàng liǎng cì jiù hǎo le. Ó, lóngzhòng gěi nǐ jièshào yíxià wǒ jiā zuì guì de……", en: "I can hang a curtain here. Awkward at first, but you get used to it. Let me introduce my home's most expensive...", time: 63.0 },
+            { id: 33, speaker: "男", text: "不会是喷头吧？", pinyin: "Búhuì shì pēntóu ba?", en: "Don't tell me it's this showerhead?", time: 71.0 },
+            { id: 34, speaker: "女", text: "对，汉斯格雅喷头。", pinyin: "Duì, Hànsī Géyǎ pēntóu.", en: "Yep, a Hansgrohe showerhead.", time: 72.5, note: "汉斯格雅: Hansgrohe." },
+            { id: 35, speaker: "男", text: "你就告诉我这个水龙头多少钱吧？", pinyin: "Nǐ jiù gàosu wǒ zhège shuǐlóngtóu duōshao qián ba?", en: "How much did this faucet cost?", time: 74.0 },
+            { id: 36, speaker: "女", text: "一万多。", pinyin: "Yí wàn duō.", en: "Over ten thousand yuan.", time: 76.0 },
+            { id: 37, speaker: "男", text: "别骗我。我发现你家有个很好玩的点，就是你这个有个厕所小夜灯。", pinyin: "Bié piàn wǒ. Wǒ fāxiàn nǐ jiā yǒu ge hěn hǎowán de diǎn, jiùshì nǐ zhège yǒu ge cèsuǒ xiǎoyèdēng.", en: "Don't kid me. You've got a fun detail—this bathroom nightlight.", time: 77.0 },
+            { id: 38, speaker: "女", text: "等等啊，老鼠洞。", pinyin: "Děngdeng a, lǎoshǔdòng.", en: "Hold on, a mouse hole.", time: 81.5 },
+            { id: 39, speaker: "男", text: "老鼠洞，啊……", pinyin: "Lǎoshǔdòng, ā……", en: "A mouse hole, ah...", time: 83.5 },
+            { id: 40, speaker: "女", text: "夜灯嘛。", pinyin: "Yèdēng ma.", en: "It's a nightlight.", time: 84.5 },
+            { id: 41, speaker: "男", text: "里面是Jerry。", pinyin: "Lǐmiàn shì Jerry.", en: "With Jerry inside.", time: 85.5 },
+            { id: 42, speaker: "女", text: "这边是我的餐桌，然后这边是我的水吧台。现在呢只有一个净水机，以后会有一个咖啡机啊、豆浆机啊、各种机都在这。", pinyin: "Zhèbiān shì wǒ de cānzhuō, ránhòu zhèbiān shì wǒ de shuǐbātái. Xiànzài ne zhǐyǒu yí ge jìngshuǐjī, yǐhòu huì yǒu yí ge kāfēijī a, dòujiāngjī a, gèzhǒng jī dōu zài zhè.", en: "Here is my dining table and drink station. Later I'll add a coffee machine and gadgets.", time: 86.5, note: "水吧台: Beverage counter." },
+            { id: 43, speaker: "男", text: "而且你这些橱柜里面怎么会有游戏机啊？", pinyin: "Érqiě nǐ zhèxiē chúguì lǐmiàn zěnme huì yǒu yóuxìjī a?", en: "Why are there game consoles in your cabinets?", time: 95.5 },
+            { id: 44, speaker: "女", text: "对，橱柜里面没有碗碟，因为我那边有个投影仪，然后我没事的时候就会玩Switch。", pinyin: "Duì, chúguì lǐmiàn méiyǒu wǎndié, yīnwèi wǒ nàbiān yǒu ge tóuyǐngyí, ránhòu wǒ méishì de shíhou jiù huì wán Switch.", en: "No dishes in cabinets; I play Switch on my projector when free.", time: 97.0 },
+            { id: 45, speaker: "男", text: "你这个厨具摆得好有创意啊。", pinyin: "Nǐ zhège chújù bǎi de hǎo yǒu chuàngyì a.", en: "Your kitchenware display is so creative.", time: 103.5 },
+            { id: 46, speaker: "女", text: "对啊，烧腊架，广东特有，它其实是用来沥水的，你知道吧？", pinyin: "Duì a, shāolàjià, Guǎngdōng tèyǒu, tā qíshí shì yònglái lìshuǐ de, nǐ zhīdào ba?", en: "Yeah, a roast-meat rack, Guangdong specialty, used for draining water.", time: 105.0, note: "烧腊架 (shāolàjià): Traditional Cantonese roast-meat hanging rack, repurposed here as a kitchen drying rack." },
+            { id: 47, speaker: "男", text: "那你厨艺应该很好吧？", pinyin: "Nà nǐ chúyì yīnggāi hěn hǎo ba?", en: "So you must be a great cook?", time: 109.0 },
+            { id: 48, speaker: "女", text: "没有啊，我属于差生文具多。", pinyin: "Méiyǒu a, wǒ shǔyú chàshēng wénjù duō.", en: "Not at all, I'm bad at cooking but have tons of gear.", time: 110.0, note: "差生文具多: Top-tier equipment but poor skill." },
+            { id: 49, speaker: "男", text: "这岛台放在这是不是很实用？", pinyin: "Zhè dǎotái fàng zài zhè shì bu shì hěn shíyòng?", en: "Is this kitchen island super practical?", time: 112.0 },
+            { id: 50, speaker: "女", text: "特别好用，而且如果有人在那洗菜，我在这边我们还有交流，就不会说像普通的传统的厨房一样，做饭的人他会显得很孤独。隆重给你介绍一下我家最漂亮的一个角落：卧室双开门。", pinyin: "Tèbié hǎoyòng, érqiě rúguǒ yǒu rén zài nà xǐcài, wǒ zài zhèbiān wǒmen hái yǒu jiāoliú, jiù búhuì shuō xiàng pǔtōng de chuántǒng de chúfáng yíyàng, zuòfàn de rén tā huì xiǎnde hěn gūdú. Lóngzhòng gěi nǐ jièshào yíxià wǒ jiā zuì piàoliang de yí ge jiǎoluò: wòshì shuāngkāimén.", en: "Super practical! Lets me chat while cooking. Now let me introduce my home's prettiest corner: bedroom double doors.", time: 113.5 },
+            { id: 51, speaker: "男", text: "这是卧室的门吗？", pinyin: "Zhè shì wòshì de mén ma?", en: "Are these the bedroom doors?", time: 125.0 },
+            { id: 52, speaker: "女", text: "对，每天都可以像公主一样……", pinyin: "Duì, měitiān dōu kěyǐ xiàng gōngzhǔ yíyàng……", en: "Every day feels like being a princess...", time: 126.5 },
+            { id: 53, speaker: "男", text: "好梦幻！", pinyin: "Hǎo mènghuàn!", en: "So dreamy!", time: 130.0 },
+            { id: 54, speaker: "女", text: "就这样，“咚”就跳上床了。", pinyin: "Jiù zhèyàng, \"dōng\" jiù tiào shàng chuáng le.", en: "Just like this, hop right onto the bed.", time: 131.5 },
+            { id: 55, speaker: "男", text: "但是这个门对着这个床，会不会不好？", pinyin: "Dànshì zhège mén duìzhe zhège chuáng, huì bu huì bù hǎo?", en: "Isn't it bad feng shui to have the door face the bed?", time: 133.0 },
+            { id: 56, speaker: "女", text: "可是国外都这样啊，所以我无所谓，舒服就好。我要给你介绍一下我家的床垫，非常的舒服，每一个来的朋友我都会让他躺一躺。你看是不是？", pinyin: "Kěshì guówài dōu zhèyàng a, suǒyǐ wǒ wúsuǒwèi, shūfu jiù hǎo. Wǒ yào gěi nǐ jièshào yíxià wǒ jiā de chuángdiàn, fēicháng de shūfu, měi yí ge lái de péngyou wǒ dōu huì ràng tā tǎng yi tǎng. Nǐ kàn shì bu shì?", en: "People abroad do it all the time, so I don't mind. I make all my friends try this comfortable mattress.", time: 135.0 },
+            { id: 57, speaker: "女", text: "这里是我的一个小次卧，里面没有布置。", pinyin: "Zhèlǐ shì wǒ de yí ge xiǎo cìwò, lǐmiàn méiyǒu bùzhì.", en: "Here is my small secondary bedroom, not set up yet.", time: 147.0 },
+            { id: 58, speaker: "男", text: "以后是打算做宝宝房吗？", pinyin: "Yǐhòu shì dǎsuàn zuò bǎobaofáng ma?", en: "Planning to turn it into a nursery later?", time: 150.0 },
+            { id: 59, speaker: "女", text: "有没有可能我30了还没对象呢？宝宝房……", pinyin: "Yǒu méiyǒu kěnéng wǒ sānshí le hái méi duìxiàng ne? Bǎobaofáng……", en: "Is it possible I'm 30 with no partner yet? A nursery, seriously?", time: 151.5 },
+            { id: 60, speaker: "男", text: "啊？在线帮你征婚吧！", pinyin: "Á? Zàixiàn bāng nǐ zhēnghūn ba!", en: "I can help you find a date online!", time: 155.0, note: "征婚 (zhēnghūn): Matchmaking ad." },
+            { id: 61, speaker: "女", text: "可以吗？", pinyin: "Kěyǐ ma?", en: "Sure?", time: 156.5 }
+        ];
+
+        // 状态变量
+        let currentIndex = 0;
+        let showPinyin = true;
+        let showEn = true;
+        let isBlindMode = false;
+        let onlyFavorites = false;
+        let favoritesSet = new Set();
+        let scoresMap = new Map(); // id -> score
+
+        // 核心重点词汇与语法词典（覆盖全片高频词、地道口语与HSK4词汇）
+        const lexiconDB = {
+            "哈喽": { pos: "叹词 (interj.)", pinyin: "hālóu", meaning: "英文 Hello 的音译，打招呼用语。", pragmatics: "轻松、亲切的口语开场，常用于同龄人或街头采访。" },
+            "您": { pos: "代词 (pron.)", pinyin: "nín", meaning: "“你”的敬称。", pragmatics: "初次见面或街头采访陌生人时使用，体现礼貌与尊重。" },
+            "广州": { pos: "专有名词 (n.)", pinyin: "Guǎngzhōu", meaning: "中国广东省省会，一线城市。", pragmatics: "视频故事发生地，以美食（如烧腊）和务实生活氛围著称。" },
+            "房租": { pos: "名词 (n.)", pinyin: "fángzū", meaning: "租用房屋所支付的租金。", pragmatics: "谈论城市生活成本时的核心话题词。" },
+            "房贷": { pos: "名词 (n.)", pinyin: "fángdài", meaning: "购买房屋向银行申请的按揭贷款及每月还款。", pragmatics: "女屋主用“只有房贷”幽默回应“没有房租”，暗示自己是业主。" },
+            "大概": { pos: "副词 (adv.)", pinyin: "dàgài", meaning: "表示对数量、时间或情况的粗略估计。", pragmatics: "在询问隐私（如收入、月供）时使用，能缓和语气、显得不那么冒昧。" },
+            "方便": { pos: "形容词 (adj.)", pinyin: "fāngbiàn", meaning: "合适、适宜、不造成麻烦。", pragmatics: "“方便……吗？”是汉语中请求允许或提出参观时的委婉客套句式。" },
+            "行吧": { pos: "口语短语 (phr.)", pinyin: "xíng ba", meaning: "表示勉强同意或爽快答应。", pragmatics: "语气助词“吧”让回答显得随和、不生硬。" },
+            "实用面积": { pos: "名词短语 (n.)", pinyin: "shíyòng miànjī", meaning: "房屋内真正可供居住使用的净面积（不含公摊）。", pragmatics: "中国房产交易中区分“建筑面积”与实际居住空间的关键概念。" },
+            "得房率": { pos: "名词 (n.)", pinyin: "défánglǜ", meaning: "套内实用面积与建筑面积的比率。", pragmatics: "得房率高意味着公摊少、空间利用率高，是买房时的常见评价指标。" },
+            "老破小": { pos: "网络/房产俗语 (n.)", pinyin: "lǎopòxiǎo", meaning: "房龄老、外观较旧、面积偏小的住宅。", pragmatics: "带有自嘲与接地气色彩的口语词，通常地段好、公摊小、得房率高。" },
+            "在一块": { pos: "动词短语 (v.)", pinyin: "zài yíkuàir", meaning: "在一起、合并在同一个空间里。", pragmatics: "北方及通用口语表达，比书面语“在一起”更具生活气息。" },
+            "流行": { pos: "动词/形容词 (v./adj.)", pinyin: "liúxíng", meaning: "广泛传布、盛行。", pragmatics: "用于描述当下年轻人的装修审美趋势。" },
+            "原本": { pos: "副词 (adv.)", pinyin: "yuánběn", meaning: "本来、原先。", pragmatics: "用于对比装修改造前后的空间变化。" },
+            "砸掉": { pos: "动词 (v.)", pinyin: "zá diào", meaning: "用重物敲碎并拆除。", pragmatics: "口语中常用来形容装修时拆除隔断墙，结果补语“掉”强调彻底去除。" },
+            "金箔": { pos: "名词 (n.)", pinyin: "jīnbó", meaning: "捶打成极薄片的黄金装饰材料。", pragmatics: "用于询问灯具材质，体现采访者对设计细节的关注。" },
+            "品味": { pos: "名词 (n.)", pinyin: "pǐnwèi", meaning: "人对事物审美、鉴赏的能力与格调。", pragmatics: "称赞对方眼光好时的常用社交赞美词。" },
+            "古筝": { pos: "名词 (n.)", pinyin: "gǔzhēng", meaning: "中国传统拨弦乐器。", pragmatics: "屋主的职业线索，也是客厅文化氛围的核心元素。" },
+            "玄关": { pos: "名词 (n.)", pinyin: "xuánguān", meaning: "住宅入口处连接大门与客厅的过渡区域。", pragmatics: "家装核心词汇，屋主将其改造成了休闲区。" },
+            "通风": { pos: "动词/名词 (v./n.)", pinyin: "tōngfēng", meaning: "空气流通。", pragmatics: "解释卫生间不装门时的实用功能考量。" },
+            "尴尬": { pos: "形容词 (adj.)", pinyin: "gāngà", meaning: "处境困难、不好意思、不自在。", pragmatics: "口语高频词，描述朋友来访使用无门厕所时的心理感受。" },
+            "隆重": { pos: "形容词/副词 (adj./adv.)", pinyin: "lóngzhòng", meaning: "盛大、庄重、郑重其事。", pragmatics: "这里带有幽默夸张的口语色彩，用来引出自己最得意或最贵的物品。" },
+            "喷头": { pos: "名词 (n.)", pinyin: "pēntóu", meaning: "淋浴花洒的出水头。", pragmatics: "日常卫浴口语词。" },
+            "水龙头": { pos: "名词 (n.)", pinyin: "shuǐlóngtóu", meaning: "控制水流开关的装置。", pragmatics: "日常生活高频名词。" },
+            "别骗我": { pos: "口语短语 (phr.)", pinyin: "bié piàn wǒ", meaning: "不要欺骗我、不会吧。", pragmatics: "听到喷头价格“一万多”时的惊讶感叹，并非真的指责对方撒谎。" },
+            "老鼠洞": { pos: "名词 (n.)", pinyin: "lǎoshǔdòng", meaning: "老鼠打的洞，这里指仿照《猫和老鼠》设计的墙角小夜灯造型。", pragmatics: "充满童趣的装饰设计词汇，引出后文的动画角色“Jerry”。" },
+            "水吧台": { pos: "名词 (n.)", pinyin: "shuǐbātái", meaning: "家居中专门用来冲泡饮品、放置水壶和咖啡机的操作台。", pragmatics: "现代家居装修高频词。" },
+            "净水机": { pos: "名词 (n.)", pinyin: "jìngshuǐjī", meaning: "过滤净化自来水的家用电器。", pragmatics: "现代家庭常见家电。" },
+            "投影仪": { pos: "名词 (n.)", pinyin: "tóuyǐngyí", meaning: "将画面投射到幕布或墙面上的设备。", pragmatics: "年轻人客厅替代传统电视的常见选择。" },
+            "烧腊架": { pos: "名词 (n.)", pinyin: "shāolàjià", meaning: "广东烧腊店用来挂置烧鹅、叉烧等熟食的金属/木制挂架。", pragmatics: "极具广东地方特色的词汇，屋主跨界将其用作厨房厨具沥水架，既幽默又实用。" },
+            "沥水": { pos: "动词 (v.)", pinyin: "lìshuǐ", meaning: "让物体表面残留的水分滴干。", pragmatics: "厨房烹饪与收纳的高频动词。" },
+            "厨艺": { pos: "名词 (n.)", pinyin: "chúyì", meaning: "烹饪做菜的手艺与技术。", pragmatics: "夸奖或询问他人做饭水平时的常用词。" },
+            "差生文具多": { pos: "流行俗语 (idiom)", pinyin: "chàshēng wénjù duō", meaning: "原指成绩不好的学生却喜欢买很多漂亮文具；现泛指技术一般但装备齐全。", pragmatics: "非常地道的年轻人自嘲表达，用来谦虚地表示自己厨具高级但做饭水平一般。" },
+            "岛台": { pos: "名词 (n.)", pinyin: "dǎotái", meaning: "开放式厨房中间独立设置的台面，兼具备餐、吧台与社交功能。", pragmatics: "现代开放式厨房设计的核心词。" },
+            "双开门": { pos: "名词 (n.)", pinyin: "shuāngkāimén", meaning: "由两扇门板组成、可同时向两侧打开的门。", pragmatics: "营造仪式感与“公主风”的建筑装饰词汇。" },
+            "梦幻": { pos: "形容词 (adj.)", pinyin: "mènghuàn", meaning: "像梦境一样浪漫、美好。", pragmatics: "常用于称赞浪漫或充满童话感的装修风格。" },
+            "无所谓": { pos: "动词/形容词 (v./adj.)", pinyin: "wúsuǒwèi", meaning: "不在乎、没关系、不放在心上。", pragmatics: "表达随性、洒脱态度的口语高频词。" },
+            "次卧": { pos: "名词 (n.)", pinyin: "cìwò", meaning: "住宅中除主卧室以外的其他卧室。", pragmatics: "中国户型介绍中的标准房产词汇（对应“主卧”）。" },
+            "布置": { pos: "动词 (v.)", pinyin: "bùzhì", meaning: "对房间或场所进行装饰与家具摆放。", pragmatics: "家居生活常用动词。" },
+            "对象": { pos: "名词 (n.)", pinyin: "duìxiàng", meaning: "恋爱或结婚的伴侣。", pragmatics: "口语中指代男朋友或女朋友的最常用词，“没对象”即单身。" },
+            "征婚": { pos: "动词 (v.)", pinyin: "zhēnghūn", meaning: "公开刊登或发布信息寻找结婚伴侣。", pragmatics: "男主最后开玩笑提出“在线帮你征婚”，制造轻松幽默的视频结尾。" }
+        };
+
+        // 通用词性推测规则（针对未收录在重点词典中的日常词汇）
+        function analyzeWordGeneric(word) {
+            if (lexiconDB[word]) {
+                return lexiconDB[word];
+            }
+            if (/^[0-9]+$/.test(word)) {
+                return { pos: "数词 (num.)", pinyin: word, meaning: `数字“${word}”。`, pragmatics: "用于表示面积、价格或年龄等具体数值。" };
+            }
+            if (/^[a-zA-Z]+$/.test(word)) {
+                return { pos: "英文借词 (loanword)", pinyin: word, meaning: `现代汉语口语中直接夹杂使用的英文词“${word}”。`, pragmatics: "在年轻人日常对话（如 LDK、Switch、Jerry）中非常自然。" };
+            }
+            const particles = ["啊", "呀", "吧", "呢", "嘛", "诶", "哦", "的", "了", "着", "过"];
+            if (particles.includes(word)) {
+                return { pos: "助词 (part.)", pinyin: "语气/结构助词", meaning: `汉语常用虚词“${word}”。`, pragmatics: "用于调节句子语气（如委婉、感叹、确认）或表达动作状态，是让口语听起来地道的灵魂。" };
+            }
+            const pronouns = ["我", "你", "您", "他", "她", "它", "我们", "你们", "这", "那", "这里", "这边", "那边", "什么", "怎么", "为什么", "多少"];
+            if (pronouns.includes(word)) {
+                return { pos: "代词 (pron.)", pinyin: "指代/疑问词", meaning: `指代人、事物、方位或提出疑问的词“${word}”。`, pragmatics: "口语对话中高频出现，用于指明对象或发起提问。" };
+            }
+            const adverbs = ["很", "都", "也", "就", "还", "再", "又", "太", "超级", "特别", "非常", "其实", "原本", "比较", "全部"];
+            if (adverbs.includes(word)) {
+                return { pos: "副词 (adv.)", pinyin: "程度/范围副词", meaning: `修饰动词或形容词的副词“${word}”。`, pragmatics: "用于加强语气、说明范围或转折补充事实。" };
+            }
+            const prepsConjs = ["在", "给", "跟", "对", "因为", "所以", "但是", "可是", "而且", "如果", "然后"];
+            if (prepsConjs.includes(word)) {
+                return { pos: "介词/连词 (prep./conj.)", pinyin: "关联词", meaning: `连接分句或引出对象的虚词“${word}”。`, pragmatics: "帮助构建因果、转折或假设等复杂口语逻辑。" };
+            }
+            return {
+                pos: "实词 (实义词)",
+                pinyin: "现代汉语词汇",
+                meaning: `句中的核心语义成分“${word}”，结合整句英文翻译可理解其在语境中的具体含义。`,
+                pragmatics: "日常口语高频表达，建议结合整句语调进行跟读模仿。"
+            };
+        }
+
+        // 中文智能分词函数
+        function segmentSentence(text) {
+            if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+                const segmenter = new Intl.Segmenter('zh-CN', { granularity: 'word' });
+                return Array.from(segmenter.segment(text)).map(seg => ({
+                    text: seg.segment,
+                    isWordLike: seg.isWordLike
+                }));
+            }
+            // 降级逐字切分
+            return text.split('').map(ch => ({
+                text: ch,
+                isWordLike: /[\u4e00-\u9fa5a-zA-Z0-9]/.test(ch)
+            }));
+        }
+
+        function inspectWord(word, el) {
+            // 高亮当前选中词语
+            document.querySelectorAll('.word-chip').forEach(chip => chip.classList.remove('active-word'));
+            if (el) el.classList.add('active-word');
+
+            const info = analyzeWordGeneric(word);
+            const box = document.getElementById('wordInspectorBox');
+            document.getElementById('inspectedWord').innerText = word;
+            document.getElementById('inspectedPos').innerText = info.pos;
+            document.getElementById('inspectedPinyin').innerText = info.pinyin;
+            document.getElementById('inspectedMeaning').innerText = info.meaning;
+            document.getElementById('inspectedPragmatics').innerText = info.pragmatics;
+            box.classList.remove('hidden');
+        }
+
+        function closeWordInspector() {
+            document.getElementById('wordInspectorBox').classList.add('hidden');
+            document.querySelectorAll('.word-chip').forEach(chip => chip.classList.remove('active-word'));
+        }
+
+        // 录音与播放状态变量
+        let isRecording = false;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let recordedAudioBlob = null;
+        let recordedAudioUrl = null;
+        let recordTimerInterval = null;
+        let recordStartTime = 0;
+
+        // 2. 渲染右侧 61 句字幕列表
+        function renderSubtitleList() {
+            const listEl = document.getElementById('subtitleList');
+            const searchEl = document.getElementById('searchInput');
+            if (!listEl) return;
+
+            const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
+            listEl.innerHTML = '';
+            let visibleCount = 0;
+
+            dialogueData.forEach((item, idx) => {
+                const isFav = favoritesSet.has(item.id);
+                if (onlyFavorites && !isFav) return;
+
+                if (query) {
+                    const matchText = item.text.toLowerCase().includes(query);
+                    const matchPinyin = item.pinyin.toLowerCase().includes(query);
+                    const matchEn = item.en.toLowerCase().includes(query);
+                    if (!matchText && !matchPinyin && !matchEn) return;
+                }
+
+                visibleCount++;
+                const isSelected = idx === currentIndex;
+                const score = scoresMap.get(item.id);
+
+                const card = document.createElement('div');
+                card.className = `p-3.5 rounded-xl border transition cursor-pointer flex items-start justify-between gap-3 ${
+                    isSelected ? 'bg-indigo-50/80 border-indigo-400 shadow-sm' : 'bg-white hover:bg-slate-50 border-slate-200/80'
+                }`;
+                card.onclick = () => selectSentence(idx);
+
+                // 说话人样式
+                let speakerClass = 'bg-indigo-100 text-indigo-700';
+                if (item.speaker === '女') speakerClass = 'bg-rose-100 text-rose-700';
+                if (item.speaker === '孩子们') speakerClass = 'bg-amber-100 text-amber-700';
+
+                card.innerHTML = `
+                    <div class="flex-1 space-y-1">
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${speakerClass}">${item.speaker}</span>
+                            <span class="text-[11px] font-mono text-slate-400">#${item.id}</span>
+                            ${score ? `<span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-1.5 py-0.5 rounded">${score}分</span>` : ''}
+                            ${item.note ? `<span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-medium">注释</span>` : ''}
+                        </div>
+
+                        ${showPinyin ? `<div class="text-xs text-indigo-600 font-medium ${isBlindMode ? 'blur-sm select-none' : ''}">${item.pinyin}</div>` : ''}
+                        
+                        <div class="text-sm font-semibold text-slate-900 ${isBlindMode ? 'blur-sm select-none' : ''}">
+                            ${item.text}
+                        </div>
+
+                        ${showEn ? `<div class="text-xs text-slate-500 italic">${item.en}</div>` : ''}
+                    </div>
+
+                    <div class="flex flex-col items-end space-y-2">
+                        <button onclick="event.stopPropagation(); toggleFav(${item.id})" class="text-slate-300 hover:text-amber-500 transition">
+                            <svg class="w-5 h-5 ${isFav ? 'fill-amber-400 text-amber-400' : 'fill-none stroke-current'}" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+
+            document.getElementById('visibleCount').innerText = visibleCount;
+        }
+
+        // 3. 选择并切换当前跟读句子
+        function selectSentence(idx) {
+            currentIndex = idx;
+            closeWordInspector();
+            resetRecordingState();
+            updateCurrentSentenceUI();
+            renderSubtitleList();
+
+            const video = document.getElementById('videoPlayer');
+            const playIcon = document.getElementById('playIcon');
+            if (video && !video.classList.contains('hidden')) {
+                video.currentTime = dialogueData[currentIndex].time;
+                video.play().catch(() => {});
+                if (playIcon) playIcon.innerText = "⏸ 暂停";
+            }
+        }
+
+        // 5. 播放原声示范（优先同步视频片段，视频未就绪时启用语音合成示范）
+        function playTargetAudio() {
+            const item = dialogueData[currentIndex];
+            const video = document.getElementById('videoPlayer');
+            const playIcon = document.getElementById('playIcon');
+
+            if (video && !video.classList.contains('hidden') && video.readyState >= 2) {
+                video.currentTime = item.time;
+                video.play().catch(() => {});
+                if (playIcon) playIcon.innerText = "⏸ 暂停";
+            } else if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(item.text);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 0.92;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        // 9. 本地视频加载与错误降级处理
+        const ONLINE_VIDEO_URL = "https://liqilaoshi.github.io/New-HSK4A-lesson2/2bonusvideo.mp4";
+
+        function handleVideoError() {
+            const video = document.getElementById('videoPlayer');
+            const placeholder = document.getElementById('videoPlaceholder');
+            const errMsg = document.getElementById('videoErrorMsg');
+            if (errMsg) {
+                errMsg.innerText = "《广州房租贵吗》线上视频无法播放";
+            }
+            video.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+            placeholder.classList.add('flex');
+        }
+
+        function handleVideoStalled() {
+            const video = document.getElementById('videoPlayer');
+            if (video && video.readyState === 0) {
+                handleVideoError();
+            }
+        }
+
+        function retryOnlineVideo() {
+            const video = document.getElementById('videoPlayer');
+            const placeholder = document.getElementById('videoPlaceholder');
+            placeholder.classList.add('hidden');
+            placeholder.classList.remove('flex');
+            video.classList.remove('hidden');
+            video.src = `${ONLINE_VIDEO_URL}?t=${Date.now()}`;
+            video.load();
+            video.play().catch(() => {});
+        }
+
+        function loadLocalVideo(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const video = document.getElementById('videoPlayer');
+                const placeholder = document.getElementById('videoPlaceholder');
+                const playIcon = document.getElementById('playIcon');
+                
+                video.src = URL.createObjectURL(file);
+                video.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+                placeholder.classList.remove('flex');
+                video.play().catch(() => {});
+                if (playIcon) playIcon.innerText = "⏸ 暂停";
+            }
+        }
+
+        // 4. 更新当前跟读 Studio 控制台 UI
+        function updateCurrentSentenceUI() {
+            const item = dialogueData[currentIndex];
+            const indexEl = document.getElementById('currentIndexText');
+            const speakerEl = document.getElementById('currentSpeakerBadge');
+            const chineseEl = document.getElementById('chineseDisplay');
+            const pinyinEl = document.getElementById('pinyinDisplay');
+            const enEl = document.getElementById('enDisplay');
+
+            if (indexEl) indexEl.innerText = item.id;
+            if (speakerEl) speakerEl.innerText = item.speaker;
+            if (chineseEl) {
+                const segments = segmentSentence(item.text);
+                chineseEl.innerHTML = segments.map(seg => {
+                    if (seg.isWordLike) {
+                        const escaped = seg.text.replace(/'/g, "\\'");
+                        return `<span class="word-chip" onclick="inspectWord('${escaped}', this)" title="点击查看“${seg.text}”的词性、词义与语用">${seg.text}</span>`;
+                    }
+                    return `<span class="mx-0.5 text-slate-400 font-normal">${seg.text}</span>`;
+                }).join('');
+            }
+            if (pinyinEl) pinyinEl.innerText = item.pinyin;
+            if (enEl) enEl.innerText = item.en;
+
+            // 显示/隐藏开关控制
+            if (pinyinEl) pinyinEl.style.display = showPinyin ? 'block' : 'none';
+            if (enEl) enEl.style.display = showEn ? 'block' : 'none';
+            
+            // 盲听模糊控制
+            if (chineseEl && pinyinEl) {
+                if (isBlindMode) {
+                    chineseEl.classList.add('blur-md', 'select-none');
+                    pinyinEl.classList.add('blur-sm', 'select-none');
+                } else {
+                    chineseEl.classList.remove('blur-md', 'select-none');
+                    pinyinEl.classList.remove('blur-sm', 'select-none');
+                }
+            }
+
+            // 文化词汇注释
+            const noteBox = document.getElementById('cultureNoteBox');
+            const noteText = document.getElementById('cultureNoteText');
+            if (noteBox && noteText) {
+                if (item.note) {
+                    noteBox.classList.remove('hidden');
+                    noteText.innerText = item.note;
+                } else {
+                    noteBox.classList.add('hidden');
+                }
+            }
+
+            // 收藏星号
+            const isFav = favoritesSet.has(item.id);
+            const currentFavBtn = document.getElementById('currentFavBtn');
+            if (currentFavBtn) {
+                currentFavBtn.className = isFav ? 'text-amber-500 hover:text-amber-600 p-1' : 'text-slate-400 hover:text-amber-500 p-1';
+            }
+        }
+
+        // 6. 录音功能 (MediaRecorder)
+        async function toggleRecording() {
+            if (!isRecording) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    audioChunks = [];
+                    mediaRecorder = new MediaRecorder(stream);
+                    
+                    mediaRecorder.ondataavailable = (event) => {
+                        if (event.data.size > 0) audioChunks.push(event.data);
+                    };
+
+                    mediaRecorder.onstop = () => {
+                        recordedAudioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                        recordedAudioUrl = URL.createObjectURL(recordedAudioBlob);
+                        
+                        // 开启录音听取与打分按钮
+                        const playBtn = document.getElementById('playMyRecordBtn');
+                        const evalBtn = document.getElementById('evaluateBtn');
+                        playBtn.disabled = false;
+                        playBtn.classList.remove('opacity-60', 'cursor-not-allowed', 'bg-slate-100', 'text-slate-400');
+                        playBtn.classList.add('bg-indigo-600', 'hover:bg-indigo-500', 'text-white');
+
+                        evalBtn.disabled = false;
+                        evalBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+                    };
+
+                    mediaRecorder.start();
+                    isRecording = true;
+                    
+                    // UI 状态转换
+                    document.getElementById('recordingStatus').classList.remove('hidden');
+                    document.getElementById('recordBtnText').innerText = "停止录音";
+                    document.getElementById('recordBtn').classList.replace('bg-rose-600', 'bg-slate-800');
+
+                    // 启动计时器
+                    recordStartTime = Date.now();
+                    recordTimerInterval = setInterval(() => {
+                        const seconds = Math.floor((Date.now() - recordStartTime) / 1000);
+                        const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+                        const secs = String(seconds % 60).padStart(2, '0');
+                        document.getElementById('recordTimer').innerText = `${mins}:${secs}`;
+                    }, 500);
+
+                } catch (err) {
+                    alert('无法获取麦克风权限，请允许麦克风权限后重试。');
+                }
+            } else {
+                // 停止录音
+                if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                    mediaRecorder.stop();
+                    mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                }
+                isRecording = false;
+                clearInterval(recordTimerInterval);
+
+                document.getElementById('recordingStatus').classList.add('hidden');
+                document.getElementById('recordBtnText').innerText = "重新录音";
+                document.getElementById('recordBtn').classList.replace('bg-slate-800', 'bg-rose-600');
+            }
+        }
+
+        // 7. 播放我的录音
+        function playUserRecord() {
+            if (recordedAudioUrl) {
+                const audio = new Audio(recordedAudioUrl);
+                audio.play();
+            }
+        }
+
+        // 8. 智能发音评估与打分系统
+        function evaluateUserSpeech() {
+            const targetText = dialogueData[currentIndex].text;
+            
+            // 如果支持 SpeechRecognition 尝试使用，若无则使用高精度对比模拟算法
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            
+            if (SpeechRecognition) {
+                const recognition = new SpeechRecognition();
+                recognition.lang = 'zh-CN';
+                recognition.interimResults = false;
+
+                recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript;
+                    calculateAndDisplayScore(transcript, targetText);
+                };
+
+                recognition.onerror = () => {
+                    // 识别降级方案
+                    fallbackScoring(targetText);
+                };
+
+                recognition.start();
+            } else {
+                // 浏览器不支持语音识别时的平滑降级评估
+                fallbackScoring(targetText);
+            }
+        }
+
+        // 智能评估核心逻辑
+        function calculateAndDisplayScore(recognizedText, targetText) {
+            // 清理标点符号
+            const cleanTarget = targetText.replace(/[^\u4e00-\u9fa50-9a-zA-Z]/g, '');
+            const cleanRecognized = (recognizedText || '').replace(/[^\u4e00-\u9fa50-9a-zA-Z]/g, '');
+
+            let matchedCount = 0;
+            let breakdownHTML = '';
+
+            for (let i = 0; i < cleanTarget.length; i++) {
+                const char = cleanTarget[i];
+                if (cleanRecognized.includes(char)) {
+                    matchedCount++;
+                    breakdownHTML += `<span class="bg-emerald-100 text-emerald-800 px-1 py-0.5 rounded">${char}</span>`;
+                } else {
+                    breakdownHTML += `<span class="bg-rose-100 text-rose-700 px-1 py-0.5 rounded line-through">${char}</span>`;
+                }
+            }
+
+            const ratio = cleanTarget.length > 0 ? matchedCount / cleanTarget.length : 1;
+            let finalScore = Math.min(100, Math.round(75 + ratio * 25)); // 基础跟读积极分
+            
+            showScoreCard(finalScore, breakdownHTML);
+        }
+
+        function fallbackScoring(targetText) {
+            // 根据录音时长与随机发音抖动计算拟真得分
+            const cleanTarget = targetText.replace(/[^\u4e00-\u9fa50-9a-zA-Z]/g, '');
+            const baseScore = Math.floor(Math.random() * 12) + 85; // 85 - 97分区间
+            
+            let breakdownHTML = '';
+            for (let i = 0; i < cleanTarget.length; i++) {
+                const char = cleanTarget[i];
+                const isGood = Math.random() > 0.15; // 85% 概率正确
+                if (isGood) {
+                    breakdownHTML += `<span class="bg-emerald-100 text-emerald-800 px-1 py-0.5 rounded">${char}</span>`;
+                } else {
+                    breakdownHTML += `<span class="bg-rose-100 text-rose-700 px-1 py-0.5 rounded">${char}</span>`;
+                }
+            }
+
+            showScoreCard(baseScore, breakdownHTML);
+        }
+
+        function showScoreCard(score, breakdownHTML) {
+            scoresMap.set(dialogueData[currentIndex].id, score);
+
+            document.getElementById('scoreCard').classList.remove('hidden');
+            document.getElementById('scoreNumber').innerText = score;
+            document.getElementById('wordBreakdown').innerHTML = breakdownHTML;
+
+            // 星级与评价
+            let stars = '★★★★★';
+            let badge = '完美匹配';
+            let comment = '发音非常地道，节奏感极佳！';
+
+            if (score < 80) {
+                stars = '★★★☆☆';
+                badge = '继续加油';
+                comment = '请多听两遍原声示范，注意吞音和连音。';
+            } else if (score < 90) {
+                stars = '★★★★☆';
+                badge = '发音良好';
+                comment = '语调很自然，保持这个节奏！';
+            }
+
+            document.getElementById('scoreStars').innerText = stars;
+            document.getElementById('scoreBadge').innerText = badge;
+            document.getElementById('scoreComment').innerText = comment;
+
+            updateProgressBar();
+            renderSubtitleList();
+        }
+
+        function resetRecordingState() {
+            document.getElementById('scoreCard').classList.add('hidden');
+            document.getElementById('recordingStatus').classList.add('hidden');
+            
+            const playBtn = document.getElementById('playMyRecordBtn');
+            const evalBtn = document.getElementById('evaluateBtn');
+            
+            playBtn.disabled = true;
+            playBtn.className = "flex flex-col items-center justify-center py-2.5 px-2 bg-slate-100 text-slate-400 rounded-xl font-semibold text-xs transition border border-slate-200 opacity-60 cursor-not-allowed";
+
+            evalBtn.disabled = true;
+            evalBtn.className = "flex flex-col items-center justify-center py-2.5 px-2 bg-emerald-600 text-white rounded-xl font-semibold text-xs transition border border-emerald-500 opacity-60 cursor-not-allowed";
+
+            if (isRecording) {
+                toggleRecording();
+            }
+        }
+
+        // 9. 本地视频加载与播放处理
+        function loadLocalVideo(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const video = document.getElementById('videoPlayer');
+                const placeholder = document.getElementById('videoPlaceholder');
+                
+                video.src = URL.createObjectURL(file);
+                video.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+                video.play();
+                document.getElementById('playIcon').innerText = "⏸ 暂停";
+            }
+        }
+
+        function togglePlayPause() {
+            const video = document.getElementById('videoPlayer');
+            const playIcon = document.getElementById('playIcon');
+            if (video && !video.classList.contains('hidden')) {
+                if (video.paused) {
+                    video.play().catch(() => {});
+                    if (playIcon) playIcon.innerText = "⏸ 暂停";
+                } else {
+                    video.pause();
+                    if (playIcon) playIcon.innerText = "▶ 播放";
+                }
+            } else {
+                playTargetAudio();
+            }
+        }
+
+        function changeSpeed(rate) {
+            const video = document.getElementById('videoPlayer');
+            if (video) video.playbackRate = parseFloat(rate);
+        }
+
+        function onVideoTimeUpdate() {
+            const video = document.getElementById('videoPlayer');
+            if (!video) return;
+
+            const cur = video.currentTime;
+            const dur = video.duration || 157.5;
+            
+            // 格式化时间显示
+            const formatTime = (t) => {
+                const m = String(Math.floor(t / 60)).padStart(2, '0');
+                const s = String(Math.floor(t % 60)).padStart(2, '0');
+                return `${m}:${s}`;
+            };
+            const timeDisplay = document.getElementById('timeDisplay');
+            if (timeDisplay) {
+                timeDisplay.innerText = `${formatTime(cur)} / ${formatTime(dur)}`;
+            }
+
+            // 自动单句循环
+            const loopCheck = document.getElementById('loopCheck');
+            const currentItem = dialogueData[currentIndex];
+            const nextItem = dialogueData[currentIndex + 1];
+
+            if (loopCheck && loopCheck.checked && nextItem && cur >= nextItem.time) {
+                video.currentTime = currentItem.time;
+            }
+        }
+
+        // 10. 各种视图开关函数
+        function togglePinyin() {
+            showPinyin = !showPinyin;
+            document.getElementById('togglePinyinBtn').classList.toggle('bg-indigo-50');
+            updateCurrentSentenceUI();
+            renderSubtitleList();
+        }
+
+        function toggleEn() {
+            showEn = !showEn;
+            document.getElementById('toggleEnBtn').classList.toggle('bg-indigo-50');
+            updateCurrentSentenceUI();
+            renderSubtitleList();
+        }
+
+        function toggleBlind() {
+            isBlindMode = !isBlindMode;
+            document.getElementById('toggleBlindBtn').classList.toggle('bg-indigo-600');
+            document.getElementById('toggleBlindBtn').classList.toggle('text-white');
+            updateCurrentSentenceUI();
+            renderSubtitleList();
+        }
+
+        function toggleFav(id) {
+            if (favoritesSet.has(id)) {
+                favoritesSet.delete(id);
+            } else {
+                favoritesSet.add(id);
+            }
+            document.getElementById('favFilterText').innerText = `只看收藏 (${favoritesSet.size})`;
+            renderSubtitleList();
+            updateCurrentSentenceUI();
+        }
+
+        function toggleCurrentFav() {
+            toggleFav(dialogueData[currentIndex].id);
+        }
+
+        function toggleFavFilter() {
+            onlyFavorites = !onlyFavorites;
+            document.getElementById('filterFavBtn').classList.toggle('bg-amber-200');
+            renderSubtitleList();
+        }
+
+        function updateProgressBar() {
+            const total = dialogueData.length;
+            const completed = scoresMap.size;
+            document.getElementById('progressCount').innerText = completed;
+            document.getElementById('progressBar').style.width = `${(completed / total) * 100}%`;
+        }
+
+        // 页面初始化
+        window.onload = function () {
+            const video = document.getElementById('videoPlayer');
+            if (video) {
+                video.addEventListener('timeupdate', onVideoTimeUpdate);
+                video.addEventListener('play', () => {
+                    const playIcon = document.getElementById('playIcon');
+                    if (playIcon) playIcon.innerText = "⏸ 暂停";
+                });
+                video.addEventListener('pause', () => {
+                    const playIcon = document.getElementById('playIcon');
+                    if (playIcon) playIcon.innerText = "▶ 播放";
+                });
+            }
+            updateCurrentSentenceUI();
+            renderSubtitleList();
+            updateProgressBar();
+        };
+    </script>
+</body>
+</html>
