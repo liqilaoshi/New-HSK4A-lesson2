@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>汉语语法精讲与学练：并 & 并且 | Chinese Grammar Interactive</title>
+  <!-- 加载 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 加载 Google Fonts: Noto Sans SC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans SC"', 'Inter', 'system-ui', 'sans-serif'],
+            en: ['Inter', '"Noto Sans SC"', 'sans-serif'],
+          },
+          colors: {
+            sage: {
+              50: '#f4f7f5',
+              100: '#e3ebe6',
+              200: '#c7d7cd',
+              300: '#9fb9aa',
+              400: '#749682',
+              500: '#547863',
+              600: '#415f4e',
+              700: '#354d40',
+              800: '#2c3f35',
+              900: '#25342c',
+            },
+            forest: {
+              500: '#2d6a4f',
+              600: '#24553f',
+              700: '#1b4332',
+            },
+            cream: {
+              50: '#fcfbf7',
+              100: '#f7f5ed',
+              200: '#efeadd',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* 自定义滚动条与着重号样式 */
+    body {
+      background-color: #f4f7f5;
+      color: #25342c;
+    }
+    /* 教材原版着重号（字下加圆点）与绿色高亮 */
+    .grammar-dot {
+      position: relative;
+      display: inline-block;
+      font-weight: 700;
+      color: #1b4332;
+      background-color: #d8f3dc;
+      padding: 0 4px;
+      margin: 0 2px;
+      border-radius: 6px;
+      border-bottom: 2px solid #2d6a4f;
+    }
+    .grammar-dot::after {
+      content: "•";
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 14px;
+      line-height: 1;
+      color: #2d6a4f;
+      font-weight: bold;
+    }
+    /* 英文说明隐藏状态 */
+    body.hide-en .en-text {
+      display: none !important;
+    }
+    /* 平滑过渡 */
+    .tab-panel {
+      animation: fadeIn 0.28s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sage-200 selection:text-forest-700">
+
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-40 bg-cream-50/95 backdrop-blur-md border-b border-sage-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <!-- 品牌/教材标题 -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-forest-500 text-white flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-bold text-forest-700 tracking-tight">汉语语法精讲与学练</h1>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-sage-100 text-forest-600 border border-sage-200">乙级 · Level B</span>
+            </div>
+            <p class="text-xs text-sage-600 font-en">Interactive Chinese Grammar: 并 (bìng) & 并且 (bìngqiě)</p>
+          </div>
+        </div>
+
+        <!-- 移动端双语切换按钮 -->
+        <button id="toggleEnBtnMobile" onclick="toggleEnglish()" class="md:hidden px-3 py-1.5 rounded-xl text-xs font-medium bg-sage-100 text-forest-700 border border-sage-200 hover:bg-sage-200 transition">
+          隐藏英文
+        </button>
+      </div>
+
+      <!-- 模块切换标签 + PC端双语开关 -->
+      <div class="flex items-center justify-between md:justify-end gap-2 overflow-x-auto pb-1 md:pb-0">
+        <nav class="flex p-1 bg-sage-100/80 rounded-2xl border border-sage-200/80 shrink-0" aria-label="课程模块导航">
+          <button onclick="switchTab('explain')" id="tab-explain" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all bg-forest-500 text-white shadow-sm">
+            1. 语法精讲
+          </button>
+          <button onclick="switchTab('compare')" id="tab-compare" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-sage-700 hover:text-forest-700">
+            2. 近义辨析
+          </button>
+          <button onclick="switchTab('practice')" id="tab-practice" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all text-sage-700 hover:text-forest-700 flex items-center gap-1.5">
+            <span>3. 互动练习</span>
+            <span id="navScoreBadge" class="hidden text-xs px-1.5 py-0.2 bg-amber-100 text-amber-800 rounded-full font-bold">0%</span>
+          </button>
+        </nav>
+
+        <!-- PC端英文对照开关 -->
+        <button id="toggleEnBtnDesktop" onclick="toggleEnglish()" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-cream-100 text-forest-700 border border-sage-300 hover:bg-sage-100 transition shrink-0" title="切换显示或隐藏英文说明">
+          <svg class="w-4 h-4 text-forest-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+          </svg>
+          <span id="toggleEnLabel">中英双语：开</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体内容区 -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- 全局提示消息条 (替代 alert) -->
+    <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-forest-700 text-white px-4 py-3 rounded-2xl shadow-lg border border-forest-500 flex items-center gap-3 transition-all">
+      <span id="toastIcon" class="text-lg">🌿</span>
+      <p id="toastMessage" class="text-sm font-medium"></p>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 模块一：语法精讲 (Grammar Explanations & Examples)         -->
+    <!-- ========================================================= -->
+    <section id="panel-explain" class="tab-panel space-y-8">
+      <!-- 导学横幅 -->
+      <div class="bg-gradient-to-r from-sage-100 via-cream-100 to-sage-100 rounded-3xl p-5 sm:p-6 border border-sage-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-forest-600 bg-white px-3 py-1 rounded-full border border-sage-200 mb-2">
+            核心连词精讲 · Core Conjunctions
+          </span>
+          <h2 class="text-xl sm:text-2xl font-bold text-forest-700">“并”与“并且”的语义及句法功能</h2>
+          <p class="en-text text-sm text-sage-700 font-en mt-1">
+            Detailed definitions, grammatical structures, and annotated examples for <strong>并 (bìng)</strong> and <strong>并且 (bìngqiě)</strong>.
+          </p>
+        </div>
+        <button onclick="switchTab('compare')" class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-forest-500 hover:bg-forest-600 text-white text-sm font-semibold shadow-sm transition shrink-0">
+          进入近义辨析 →
+        </button>
+      </div>
+
+      <!-- 词条 1：并 | bìng | [乙级] -->
+      <article class="bg-cream-50 rounded-3xl border border-sage-200 shadow-sm overflow-hidden">
+        <!-- 词头 -->
+        <div class="bg-sage-100/70 px-6 py-4 border-b border-sage-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-baseline gap-3">
+            <span class="text-3xl sm:text-4xl font-bold text-forest-700">并</span>
+            <span class="text-xl font-semibold text-forest-600 font-en">bìng</span>
+            <span class="px-2.5 py-0.5 text-xs font-bold rounded-lg bg-forest-500 text-white">[乙级 / Level B]</span>
+          </div>
+          <span class="text-xs font-medium text-sage-700 bg-white/80 px-3 py-1 rounded-full border border-sage-200">
+            词性：连词 (Conjunction)
+          </span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <!-- 释义 -->
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-2.5 h-2.5 rotate-45 bg-forest-500 inline-block"></span>
+              <h3 class="text-lg font-bold text-forest-700">释义 <span class="en-text text-sm font-normal text-sage-600 font-en">/ Definitions</span></h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-white rounded-2xl p-4 border border-sage-200/80 shadow-xs">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-sage-100 text-forest-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <div>
+                    <p class="font-medium text-sage-900 leading-relaxed">连接双音节动词或形容词，表示并列关系。</p>
+                    <p class="en-text text-sm text-sage-600 font-en mt-1.5 leading-relaxed">
+                      Connects disyllabic verbs or adjectives to express a coordinative (parallel) relationship.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border border-sage-200/80 shadow-xs">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-sage-100 text-forest-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <div>
+                    <p class="font-medium text-sage-900 leading-relaxed">连接分句，表示递进关系。后一分句的主语必须承前省略，意思上比前一分句进了一层。</p>
+                    <p class="en-text text-sm text-sage-600 font-en mt-1.5 leading-relaxed">
+                      Connects clauses to indicate a progressive relationship. The subject of the second clause must be omitted (inherited from the first clause), and the meaning goes a step further than the first clause.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 例句 -->
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-2.5 h-2.5 rotate-45 bg-forest-500 inline-block"></span>
+              <h3 class="text-lg font-bold text-forest-700">例句 <span class="en-text text-sm font-normal text-sage-600 font-en">/ Examples</span></h3>
+            </div>
+            <div class="space-y-3">
+              <!-- 例句 1 -->
+              <div class="bg-white rounded-2xl p-4 border border-sage-200/80 hover:border-sage-400 transition">
+                <div class="flex items-start gap-3">
+                  <span class="text-sm font-bold text-forest-600 mt-0.5">1.</span>
+                  <div class="flex-1">
+                    <p class="text-base sm:text-lg text-sage-900 leading-loose">
+                      大会讨论<span class="grammar-dot">并</span>通过了主席团名单。
+                    </p>
+                    <p class="en-text text-sm text-sage-600 font-en mt-1">
+                      The conference discussed and passed the list of the presidium.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- 例句 2 -->
+              <div class="bg-white rounded-2xl p-4 border border-sage-200/80 hover:border-sage-400 transition">
+                <div class="flex items-start gap-3">
+                  <span class="text-sm font-bold text-forest-600 mt-0.5">2.</span>
+                  <div class="flex-1">
+                    <p class="text-base sm:text-lg text-sage-900 leading-loose">
+                      安娜流利<span class="grammar-dot">并</span>准确地读完了课文。
+                    </p>
+                    <p class="en-text text-sm text-sage-600 font-en mt-1">
+                      Anna read the text fluently and accurately.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- 例句 3 -->
+              <div class="bg-white rounded-2xl p-4 border border-sage-200/80 hover:border-sage-400 transition">
+                <div class="flex items-start gap-3">
+                  <span class="text-sm font-bold text-forest-600 mt-0.5">3.</span>
+                  <div class="flex-1">
+                    <p class="text-base sm:text-lg text-sage-900 leading-loose">
+                      这学期，老师给我们讲了汉语语法，<span class="grammar-dot">并</span>分析了汉语跟韩语的差别。
+                    </p>
+                    <p class="en-text text-sm text-sage-600 font-en mt-1">
+                      This semester, the teacher taught us Chinese grammar and analyzed the differences between Chinese and Korean.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- 例句 4 -->
+              <div class="bg-white rounded-2xl p-4 border border-sage-200/80 hover:border-sage-400 transition">
+                <div class="flex items-start gap-3">
+                  <span class="text-sm font-bold text-forest-600 mt-0.5">4.</span>
+                  <div class="flex-1">
+                    <p class="text-base sm:text-lg text-sage-900 leading-loose">
+                      他表示接受我们的意见，<span class="grammar-dot">并</span>积极支持我们的工作。
+                    </p>
+                    <p class="en-text text-sm text-sage-600 font-en mt-1">
+                      He expressed acceptance of our opinions and actively supported our work.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 教材原注提示 -->
+          <div class="bg-sage-100/60 rounded-2xl px-4 py-3 border border-sage-200 flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2 text-sm text-sage-800">
+              <span class="font-bold text-forest-700">◆ 辨析提示：</span>
+              <span>并 · 并且（见下方“并且”条及“近义辨析”板块）</span>
+              <span class="en-text text-xs text-sage-600 font-en">(See entry "并且" & Comparison tab)</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 词条 2：并且 | bìngqiě | [乙级] -->
+      <article class="bg-cream-50 rounded-3xl border border-sage-200 shadow-sm overflow-hidden">
+        <!-- 词头 -->
+        <div class="bg-sage-100/70 px-6 py-4 border-b border-sage-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-baseline gap-3">
+            <span class="text-3xl sm:text-4xl font-bold text-forest-700">并且</span>
+            <span class="text-xl font-semibold text-forest-600 font-en">bìngqiě</span>
+            <span class="px-2.5 py-0.5 text-xs font-bold rounded-lg bg-forest-500 text-white">[乙级 / Level B]</span>
+          </div>
+          <span class="text-xs font-medium text-sage-700 bg-white/80 px-3 py-1 rounded-full border border-sage-200">
+            词性：连词 (Conjunction)
+          </span>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <!-- 释义 -->
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-2.5 h-2.5 rotate-45 bg-forest-500 inline-block"></span>
+              <h3 class="text-lg font-bold text-forest-700">释义 <span class="en-text text-sm font-normal text-sage-600 font-en">/ Definitions</span></h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-white rounded-2xl p-4 border border-sage-200/80 shadow-xs">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-sage-100 text-forest-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <div>
+                    <p class="font-medium text-sage-900 leading-relaxed">连接两个动词或动词短语，表示两个动作同时或先后进行。</p>
+                    <p class="en-text text-sm text-sage-600 font-en mt-1.5 leading-relaxed">
+                      Connects two verbs or verb phrases, indicating that two actions occur simultaneously or sequentially.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border border-sage-200/80 shadow-xs">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-6 h-6 rounded-full bg-sage-100 text-forest-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <div>
+                    <p class="font-medium text-sage-900 leading-relaxed">连接分句，表示递进关系，有“而且”的意思。有时还跟“不但”、“不仅”等词配合使用，构成“不但/不仅……并且……”格式。</p>
+                    <p class="en-text text-sm text-sage-600 font-en mt-1.5 leading-relaxed">
+                      Connects clauses to show a progressive relationship, similar to "而且" (moreover/furthermore). It is sometimes paired with "不但" or "不仅" (not only) to form the pattern "不但/不仅……并且……" (not only... but also...).
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 例句 -->
+          <div>
+            <div class="flex items-center gap-2 mb-3">
+              <span class="w-2.5 h-2.5 rotate-45 bg-forest-500 inline-block"></span>
+              <h3 class="text-lg font-bold text-forest-700">例句 <span class="en-text text-sm font-normal text-sage-600 font-en">/ Examples</span></h3>
+            </div>
+            <div class="space-y-3">
+              <!-- 例句 1 -->
+              <div class="bg-white rounded-2xl p-4 border border-sage-200/80 hover:border-sage-400 transition">
+                <div class="flex items-start gap-3">
+                  <span class="text-sm font-bold text-forest-600 mt-0.5">1.</span>
+                  <div class="flex-1">
+                    <p class="text-base sm:text-lg text-sage-900 leading-loose">
+                      我同意<span class="grammar-dot">并且</span>拥护这个决定。
+                    </p>
+                    <p class="en-text text-sm text-sage-600 font-en mt-1">
+                      I agree with and support this decision.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- 例句 2 -->
+              <div class="bg-white rounded-2xl p-4 border border-sage-200/80 hover:border-sage-400 transition">
+                <div class="flex items-start gap-3">
+                  <span class="text-sm font-bold text-forest-600 mt-0.5">2.</span>
+                  <div class="flex-1">
+                    <p class="text-base sm:text-lg text-sage-900 leading-loose">
+                      课后你们要复习生词<span class="grammar-dot">并且</span>预习课文。
+                    </p>
+                    <p class="en-text text-sm text-sage-600 font-en mt-1">
+                      After class, you need to review the new words and preview the text.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- 例句 3 -->
+              <div class="bg-white rounded-2xl p-4 border border-sage-200/80 hover:border-sage-400 transition">
+                <div class="flex items-start gap-3">
+                  <span class="text-sm font-bold text-forest-600 mt-0.5">3.</span>
+                  <div class="flex-1">
+                    <p class="text-base sm:text-lg text-sage-900 leading-loose">
+                      他在中国学习，<span class="grammar-dot">并且</span>他的哥哥也在中国学习。
+                    </p>
+                    <p class="en-text text-sm text-sage-600 font-en mt-1">
+                      He studies in China, and his older brother also studies in China.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- 例句 4 -->
+              <div class="bg-white rounded-2xl p-4 border border-sage-200/80 hover:border-sage-400 transition">
+                <div class="flex items-start gap-3">
+                  <span class="text-sm font-bold text-forest-600 mt-0.5">4.</span>
+                  <div class="flex-1">
+                    <p class="text-base sm:text-lg text-sage-900 leading-loose">
+                      他不但是我的朋友，<span class="grammar-dot">并且</span>还是安娜的朋友。
+                    </p>
+                    <p class="en-text text-sm text-sage-600 font-en mt-1">
+                      He is not only my friend, but also Anna's friend.
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <!-- 例句 5 -->
+              <div class="bg-white rounded-2xl p-4 border border-sage-200/80 hover:border-sage-400 transition">
+                <div class="flex items-start gap-3">
+                  <span class="text-sm font-bold text-forest-600 mt-0.5">5.</span>
+                  <div class="flex-1">
+                    <p class="text-base sm:text-lg text-sage-900 leading-loose">
+                      这种产品不仅行销全国，<span class="grammar-dot">并且</span>远销欧美。
+                    </p>
+                    <p class="en-text text-sm text-sage-600 font-en mt-1">
+                      This product sells well not only nationwide, but also in Europe and America.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 教材原注提示 -->
+          <div class="bg-sage-100/60 rounded-2xl px-4 py-3 border border-sage-200 flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2 text-sm text-sage-800">
+              <span class="font-bold text-forest-700">◆ 辨析提示：</span>
+              <span>并且 · 而且（见“而且”条） / 并且 · 并（详见第二板块）</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 模块二：近义词辨析 (“并” vs “并且”)                        -->
+    <!-- ========================================================= -->
+    <section id="panel-compare" class="tab-panel hidden space-y-8">
+      <!-- 标题区 -->
+      <div class="bg-gradient-to-r from-forest-600 to-forest-500 text-white rounded-3xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-semibold bg-white/20 px-3 py-1 rounded-full mb-2">
+            近义词深度辨析 · Synonym Differentiation
+          </span>
+          <h2 class="text-2xl font-bold">“并且” 与 “并” 的异同对比</h2>
+          <p class="en-text text-sm text-sage-100 font-en mt-1">
+            Three key grammatical rules distinguishing <strong>并且 (bìngqiě)</strong> and <strong>并 (bìng)</strong>.
+          </p>
+        </div>
+        <button onclick="switchTab('practice')" class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-cream-50 text-forest-700 hover:bg-white text-sm font-bold shadow-sm transition shrink-0">
+          去做专项练习 →
+        </button>
+      </div>
+
+      <!-- 速查对比总结表 -->
+      <div class="bg-cream-50 rounded-3xl border border-sage-200 overflow-hidden shadow-sm">
+        <div class="px-6 py-4 bg-sage-100/70 border-b border-sage-200">
+          <h3 class="font-bold text-forest-700 text-lg">核心用法速查表 <span class="en-text text-sm font-normal text-sage-600 font-en">/ Quick Comparison Matrix</span></h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-sage-50 border-b border-sage-200 text-sm text-forest-700">
+                <th class="py-3.5 px-5 font-bold">语法维度 <span class="en-text block text-xs font-normal text-sage-600 font-en">Dimension</span></th>
+                <th class="py-3.5 px-5 font-bold">并 (bìng)</th>
+                <th class="py-3.5 px-5 font-bold">并且 (bìngqiě)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-sage-200/70 text-sm bg-white">
+              <tr>
+                <td class="py-4 px-5 font-semibold text-sage-800">
+                  连接双音节动词/形容词
+                  <span class="en-text block text-xs font-normal text-sage-500 font-en">Disyllabic verbs / adjectives</span>
+                </td>
+                <td class="py-4 px-5 text-forest-600 font-medium">✅ 可以（一般可与“并且”互换）</td>
+                <td class="py-4 px-5 text-forest-600 font-medium">✅ 可以（一般可与“并”互换）</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-semibold text-sage-800">
+                  前后分句主语要求
+                  <span class="en-text block text-xs font-normal text-sage-500 font-en">Subject requirement</span>
+                </td>
+                <td class="py-4 px-5 text-amber-800 font-medium">⚠️ 前后分句主语<strong>必须相同</strong>（后句承前省略）</td>
+                <td class="py-4 px-5 text-forest-600 font-medium">✅ 前后分句主语<strong>可以相同，也可以不同</strong></td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 font-semibold text-sage-800">
+                  与“不仅 / 不但”搭配
+                  <span class="en-text block text-xs font-normal text-sage-500 font-en">Collocation with 不仅/不但</span>
+                </td>
+                <td class="py-4 px-5 text-rose-600 font-medium">❌ <strong>没有</strong>这种用法（× 不仅……并……）</td>
+                <td class="py-4 px-5 text-forest-600 font-medium">✅ <strong>可以</strong>搭配（不仅/不但……并且……）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 三条详细辨析规则卡片 -->
+      <div class="space-y-5">
+        <!-- 规则一 -->
+        <div class="bg-cream-50 rounded-3xl p-6 border border-sage-200 shadow-sm">
+          <div class="flex items-start gap-3.5">
+            <span class="px-3 py-1 rounded-xl bg-forest-500 text-white font-bold text-sm shrink-0">一</span>
+            <div class="flex-1 space-y-4">
+              <div>
+                <h4 class="text-base sm:text-lg font-bold text-sage-900 leading-relaxed">
+                  “并且”和“并”在连接双音节动词、双音节形容词或前后主语相同的分句时，一般可以换用。
+                </h4>
+                <p class="en-text text-sm text-sage-600 font-en mt-1">
+                  "并且" and "并" are generally interchangeable when connecting disyllabic verbs, disyllabic adjectives, or clauses that share the same subject.
+                </p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border border-sage-200/80 space-y-3">
+                <div>
+                  <p class="text-sage-900">1. 我们的教室宽敞<span class="grammar-dot">并且（并）</span>明亮。</p>
+                  <p class="en-text text-xs text-sage-500 font-en mt-0.5">Our classroom is spacious and bright.</p>
+                </div>
+                <div class="border-t border-sage-100 pt-2.5">
+                  <p class="text-sage-900">2. 昨天阿奇来看我，<span class="grammar-dot">并且（并）</span>告诉我她要结婚的消息。</p>
+                  <p class="en-text text-xs text-sage-500 font-en mt-0.5">Yesterday Aqi came to see me and told me the news that she is getting married.</p>
+                </div>
+                <div class="border-t border-sage-100 pt-2.5">
+                  <p class="text-sage-900">3. 大会讨论<span class="grammar-dot">并（并且）</span>通过了有关决议。</p>
+                  <p class="en-text text-xs text-sage-500 font-en mt-0.5">The conference discussed and passed the relevant resolution.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 规则二 -->
+        <div class="bg-cream-50 rounded-3xl p-6 border border-sage-200 shadow-sm">
+          <div class="flex items-start gap-3.5">
+            <span class="px-3 py-1 rounded-xl bg-forest-500 text-white font-bold text-sm shrink-0">二</span>
+            <div class="flex-1 space-y-4">
+              <div>
+                <h4 class="text-base sm:text-lg font-bold text-sage-900 leading-relaxed">
+                  用“并且”时，前后分句的主语可以不同；用“并”时，前后分句的主语必须相同。
+                </h4>
+                <p class="en-text text-sm text-sage-600 font-en mt-1">
+                  When using "并且", the subjects of the two clauses can be different; when using "并", the subjects of both clauses must be the same.
+                </p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border border-sage-200/80 space-y-3">
+                <div>
+                  <p class="text-sage-900">
+                    1. <span class="underline decoration-sage-400 underline-offset-4">我</span>发现了这个问题，<span class="grammar-dot">并且</span><span class="underline decoration-sage-400 underline-offset-4">安娜</span>也发现了。
+                    <span class="ml-2 text-xs px-2 py-0.5 rounded bg-sage-100 text-forest-700 font-medium">主语不同：我 ≠ 安娜</span>
+                  </p>
+                  <p class="en-text text-xs text-sage-500 font-en mt-0.5">I discovered this problem, and Anna discovered it too. (Different subjects)</p>
+                </div>
+                <div class="border-t border-sage-100 pt-2.5">
+                  <p class="text-sage-900">
+                    2. <span class="underline decoration-sage-400 underline-offset-4">我们</span>发现了问题，<span class="grammar-dot">并</span>研究了解决的办法。
+                    <span class="ml-2 text-xs px-2 py-0.5 rounded bg-sage-100 text-forest-700 font-medium">主语相同：我们</span>
+                  </p>
+                  <p class="en-text text-xs text-sage-500 font-en mt-0.5">We discovered the problem and researched a solution. (Same subject)</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 规则三 -->
+        <div class="bg-cream-50 rounded-3xl p-6 border border-sage-200 shadow-sm">
+          <div class="flex items-start gap-3.5">
+            <span class="px-3 py-1 rounded-xl bg-forest-500 text-white font-bold text-sm shrink-0">三</span>
+            <div class="flex-1 space-y-4">
+              <div>
+                <h4 class="text-base sm:text-lg font-bold text-sage-900 leading-relaxed">
+                  “并且”可以跟“不仅、不但”搭配，表示更进一层的意思；“并”没有这种用法。
+                </h4>
+                <p class="en-text text-sm text-sage-600 font-en mt-1">
+                  "并且" can collocate with "不仅" or "不但" (not only) to express a further progressive meaning; "并" cannot be used in this way.
+                </p>
+              </div>
+              <div class="bg-white rounded-2xl p-4 border border-sage-200/80">
+                <p class="text-sage-900">
+                  3. 夜深了，外面<strong>不仅</strong>刮起了大风，<span class="grammar-dot">并且</span><span class="text-rose-600 font-bold bg-rose-50 px-1.5 py-0.5 rounded border border-rose-200 mx-1">×并</span>还下起了大雨。
+                </p>
+                <p class="en-text text-xs text-sage-500 font-en mt-1">Late at night, not only did a strong wind start blowing outside, but it also began to pour with rain.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 模块三：互动练习与自动批改系统                              -->
+    <!-- ========================================================= -->
+    <section id="panel-practice" class="tab-panel hidden space-y-8">
+      <!-- 顶部成绩统计与快捷操作栏 -->
+      <div class="bg-cream-50 rounded-3xl p-5 sm:p-6 border border-sage-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="text-xl sm:text-2xl font-bold text-forest-700">互动练习与自动批改 <span class="en-text text-base font-normal text-sage-600 font-en">/ Interactive Exercises</span></h2>
+          <p class="text-sm text-sage-700">完成下列“并”与“并且”专项练习，点击“自动批改”即可实时核对答案与中英解析。</p>
+          <p class="en-text text-xs text-sage-500 font-en">Complete the exercises below and click "Grade All" for instant feedback, reference answers, and bilingual explanations.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <!-- 得分仪表盘 -->
+          <div class="bg-white px-4 py-2 rounded-2xl border border-sage-200 flex items-center gap-3">
+            <div>
+              <span class="text-xs text-sage-500 block">客观题得分 / Score</span>
+              <span id="scoreDisplay" class="text-lg font-bold text-forest-700">0 / 8 题</span>
+            </div>
+            <div class="w-12 h-12 rounded-full bg-sage-100 flex items-center justify-center font-bold text-sm text-forest-700 border-2 border-forest-500" id="accuracyCircle">
+              0%
+            </div>
+          </div>
+
+          <button onclick="gradeAllExercises()" class="px-5 py-3 rounded-2xl bg-forest-500 hover:bg-forest-600 text-white font-bold text-sm shadow-sm transition cursor-pointer">
+            ✓ 一键全部批改
+          </button>
+          <button onclick="resetAllExercises()" class="px-4 py-3 rounded-2xl bg-sage-100 hover:bg-sage-200 text-sage-800 font-semibold text-sm border border-sage-300 transition cursor-pointer">
+            ↺ 重置练习
+          </button>
+        </div>
+      </div>
+
+      <!-- 练习板块导航子标签 -->
+      <div class="flex gap-2 border-b border-sage-200 pb-3">
+        <button onclick="filterPractice('all')" id="pfilter-all" class="pfilter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-forest-500 text-white">全部练习 (14题)</button>
+        <button onclick="filterPractice('bing')" id="pfilter-bing" class="pfilter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-sage-100 text-sage-700 hover:bg-sage-200">“并”专项练习 (7题)</button>
+        <button onclick="filterPractice('bingqie')" id="pfilter-bingqie" class="pfilter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-sage-100 text-sage-700 hover:bg-sage-200">“并且”专项练习 (7题)</button>
+      </div>
+
+      <!-- ===================================== -->
+      <!-- 练习区 A：“并”专项练习                 -->
+      <!-- ===================================== -->
+      <div id="practice-group-bing" class="space-y-6">
+        <div class="flex items-center gap-2.5">
+          <span class="px-3 py-1 rounded-xl bg-forest-600 text-white font-bold text-sm">Part A</span>
+          <h3 class="text-xl font-bold text-forest-700">“并”专项练习 <span class="en-text text-sm font-normal text-sage-600 font-en">/ Exercises for "并"</span></h3>
+        </div>
+
+        <!-- 一、模仿造句（并） -->
+        <div class="bg-cream-50 rounded-3xl p-6 border border-sage-200 shadow-sm space-y-5">
+          <div>
+            <h4 class="text-lg font-bold text-sage-900">一、模仿造句 <span class="en-text text-sm font-normal text-sage-600 font-en">/ Imitate the Model Sentences</span></h4>
+            <p class="text-xs text-sage-600 mt-0.5">请根据示范句的语法结构填写前后内容，完成后可点击“查看参考范例”。<span class="en-text font-en"> (Fill in the blanks following the model structure, then check the sample answer.)</span></p>
+          </div>
+
+          <div id="imitation-bing-container" class="space-y-4"></div>
+        </div>
+
+        <!-- 二、把下面词语组成句子（并） -->
+        <div class="bg-cream-50 rounded-3xl p-6 border border-sage-200 shadow-sm space-y-5">
+          <div>
+            <h4 class="text-lg font-bold text-sage-900">二、把下面词语组成句子 <span class="en-text text-sm font-normal text-sage-600 font-en">/ Arrange the Words into Sentences</span></h4>
+            <p class="text-xs text-sage-600 mt-0.5">💡 提示：可直接点击下方绿色词语胶囊依次填入，也可以直接在输入框中打字或修改标点。<span class="en-text font-en"> (Click the word chips below to build the sentence or type directly.)</span></p>
+          </div>
+
+          <div id="reorder-bing-container" class="space-y-5"></div>
+        </div>
+      </div>
+
+      <!-- ===================================== -->
+      <!-- 练习区 B：“并且”专项练习               -->
+      <!-- ===================================== -->
+      <div id="practice-group-bingqie" class="space-y-6 pt-2">
+        <div class="flex items-center gap-2.5">
+          <span class="px-3 py-1 rounded-xl bg-forest-600 text-white font-bold text-sm">Part B</span>
+          <h3 class="text-xl font-bold text-forest-700">“并且”专项练习 <span class="en-text text-sm font-normal text-sage-600 font-en">/ Exercises for "并且"</span></h3>
+        </div>
+
+        <!-- 一、模仿造句（并且） -->
+        <div class="bg-cream-50 rounded-3xl p-6 border border-sage-200 shadow-sm space-y-5">
+          <div>
+            <h4 class="text-lg font-bold text-sage-900">一、模仿造句 <span class="en-text text-sm font-normal text-sage-600 font-en">/ Imitate the Model Sentences</span></h4>
+            <p class="text-xs text-sage-600 mt-0.5">请模仿例句结构造句，注意“并且”连接的并列或递进关系。<span class="en-text font-en"> (Create sentences following the structure of the model sentences.)</span></p>
+          </div>
+
+          <div id="imitation-bingqie-container" class="space-y-4"></div>
+        </div>
+
+        <!-- 二、修改病句（并且） -->
+        <div class="bg-cream-50 rounded-3xl p-6 border border-sage-200 shadow-sm space-y-5">
+          <div>
+            <h4 class="text-lg font-bold text-sage-900">二、修改病句 <span class="en-text text-sm font-normal text-sage-600 font-en">/ Correct the Faulty Sentences</span></h4>
+            <p class="text-xs text-sage-600 mt-0.5">下列句子均存在语法或关联词搭配错误，请在输入框中直接修改正确后点击核对。<span class="en-text font-en"> (Edit each faulty sentence directly in the box and click Check.)</span></p>
+          </div>
+
+          <div id="correction-bingqie-container" class="space-y-5"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-cream-50 border-t border-sage-200 py-5 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-sage-600">
+      <p>汉语语法教学与互动学练系统 · 乙级词条《并》《并且》</p>
+      <p class="font-en">Designed with Natural Sage Green Theme · Bilingual Interactive Workbook</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JavaScript 交互逻辑与题库数据                             -->
+  <!-- ========================================================= -->
+  <script>
+    // 1. 题库数据定义（严格对照上传的三张教材图片）
+    const exerciseData = {
+      imitationBing: [
+        {
+          id: "ib1",
+          model: "杨兰迅速并准确地说出了谜底。",
+          modelEn: "Yang Lan stated the answer to the riddle quickly and accurately.",
+          connector: "并",
+          hasComma: false,
+          placeholder1: "前半部分（如：老师生动）",
+          placeholder2: "后半部分（如：清楚地讲解了语法）",
+          sampleAnswer: "老师生动并清楚地讲解了语法。",
+          sampleEn: "The teacher explained the grammar vividly and clearly.",
+          tip: "结构提示：[主语] + [双音节形容词1] + 并 + [双音节形容词2] + 地 + [动词短语]。"
+        },
+        {
+          id: "ib2",
+          model: "我完全赞同并全力支持你们的主张。",
+          modelEn: "I completely agree with and fully support your proposal.",
+          connector: "并",
+          hasComma: false,
+          placeholder1: "前半部分（如：大家一致同意）",
+          placeholder2: "后半部分（如：积极响应这个倡议）",
+          sampleAnswer: "大家一致同意并积极响应这个倡议。",
+          sampleEn: "Everyone unanimously agreed with and actively responded to this initiative.",
+          tip: "结构提示：[主语] + [状语+双音节动词1] + 并 + [状语+双音节动词2] + [宾语]。"
+        },
+        {
+          id: "ib3",
+          model: "她参加了今天的会议，并在会上作了重要发言。",
+          modelEn: "She attended today's meeting and delivered an important speech at the meeting.",
+          connector: "，并",
+          hasComma: true,
+          placeholder1: "第一分句（如：他考上了理想的大学）",
+          placeholder2: "第二分句，承前省略主语（如：获得了奖学金）",
+          sampleAnswer: "他考上了理想的大学，并获得了奖学金。",
+          sampleEn: "He was admitted to his ideal university and won a scholarship.",
+          tip: "结构提示：前后分句主语必须相同，第二分句主语承前省略，表示递进。"
+        }
+      ],
+      reorderBing: [
+        {
+          id: "rb1",
+          words: ["并", "我们", "发现", "研究", "问题", "解决", "办法", "了", "的", "了"],
+          acceptedAnswers: [
+            "我们发现了问题，并研究了解决的办法。",
+            "我们发现了问题并研究了解决的办法。"
+          ],
+          displayAnswer: "我们发现了问题，并研究了解决的办法。",
+          enTranslation: "We discovered the problem and researched a solution.",
+          explanation: "主语“我们”先“发现了问题”，再递进“研究了解决的办法”，“并”连接两个前后承接的动词短语。"
+        },
+        {
+          id: "rb2",
+          words: ["并", "电脑", "快速", "熟练", "一份", "总结", "工作", "用", "地", "出", "打", "了", "她"],
+          acceptedAnswers: [
+            "她用电脑熟练并快速地打出了一份工作总结。",
+            "她用电脑快速并熟练地打出了一份工作总结。"
+          ],
+          displayAnswer: "她用电脑熟练并快速地打出了一份工作总结。",
+          enTranslation: "She typed out a work summary skillfully and quickly on the computer.",
+          explanation: "“并”连接两个双音节形容词“熟练”和“快速”，共同作状语修饰动词“打出”。"
+        },
+        {
+          id: "rb3",
+          words: ["并", "经理", "起来", "发表", "开始", "意见", "自己", "站", "的"],
+          acceptedAnswers: [
+            "经理站起来，并开始发表自己的意见。",
+            "经理站起来并开始发表自己的意见。"
+          ],
+          displayAnswer: "经理站起来，并开始发表自己的意见。",
+          enTranslation: "The manager stood up and began to express his/her own opinion.",
+          explanation: "前后分句主语均为“经理”，后一分句承前省略主语，用“并”连接两个先后发生的动作。"
+        },
+        {
+          id: "rb4",
+          words: ["并", "孙莉", "毕业", "留学", "美国", "那里", "成家", "没", "去", "就", "在", "了"],
+          acceptedAnswers: [
+            "孙莉去美国留学，并没毕业就在那里成家了。",
+            "孙莉去美国留学并没毕业就在那里成家了。"
+          ],
+          displayAnswer: "孙莉去美国留学，并没毕业就在那里成家了。",
+          enTranslation: "Sun Li went to study in the US, and got married and settled down there before even graduating.",
+          explanation: "注：此题中“并”用在否定词“没”前（并没毕业），表示转折/加强否定语气（并没有毕业就在那里成家了）。"
+        }
+      ],
+      imitationBingqie: [
+        {
+          id: "ibq1",
+          model: "会议热烈讨论并且通过了今年的生产计划。",
+          modelEn: "The meeting enthusiastically discussed and passed this year's production plan.",
+          prefixConnector: "",
+          connector: "并且",
+          placeholder1: "前半部分（如：同学们认真思考）",
+          placeholder2: "后半部分（如：回答了老师的问题）",
+          sampleAnswer: "同学们认真思考并且回答了老师的问题。",
+          sampleEn: "The students thought carefully and answered the teacher's question.",
+          tip: "结构提示：[主语] + [动词短语1] + 并且 + [动词短语2] + [宾语]。"
+        },
+        {
+          id: "ibq2",
+          model: "小区有个饭馆卖饭，并且也很便宜。",
+          modelEn: "There is a restaurant in the neighborhood that sells meals, and it is also very cheap.",
+          prefixConnector: "",
+          connector: "，并且",
+          placeholder1: "第一分句（如：这家书店环境很好）",
+          placeholder2: "第二分句（如：书的种类也很丰富）",
+          sampleAnswer: "这家书店环境很好，并且书的种类也很丰富。",
+          sampleEn: "This bookstore has a great environment, and the variety of books is also very rich.",
+          tip: "结构提示：用“并且”连接递进分句，前后分句主语可以不同。"
+        },
+        {
+          id: "ibq3",
+          model: "她不但嘴上这么说，并且行动上也这么做了。",
+          modelEn: "She not only said so verbally, but also acted accordingly.",
+          prefixConnector: "不但",
+          connector: "，并且",
+          placeholder0: "主语（如：他）",
+          placeholder1: "前半部分（如：汉语说得很流利）",
+          placeholder2: "后半部分（如：还会写漂亮的毛笔字）",
+          sampleAnswer: "他不但汉语说得很流利，并且还会写漂亮的毛笔字。",
+          sampleEn: "He not only speaks Chinese very fluently, but also can write beautiful calligraphy.",
+          tip: "结构提示：[主语] + 不但 + [分句1]，并且 + [分句2]（递进句式，此处不可用“并”）。"
+        }
+      ],
+      correctionBingqie: [
+        {
+          id: "cb1",
+          faulty: "在路上人很多并且下雨了。",
+          acceptedAnswers: [
+            "路上人很多，并且下雨了。",
+            "路上人很多并且下雨了。"
+          ],
+          displayAnswer: "路上人很多，并且下雨了。",
+          explanationZh: "“在路上”是介词短语，不能直接作主语，应去掉“在”，让处所词“路上”作主语；分句之间加上逗号更自然。",
+          explanationEn: "The prepositional phrase '在路上' cannot act as the subject; remove '在' so '路上' serves as the location subject, and add a comma between the clauses."
+        },
+        {
+          id: "cb2",
+          faulty: "她分手我并且没有给我打电话。",
+          acceptedAnswers: [
+            "她跟我分手了，并且没有给我打电话。",
+            "她和我分手了，并且没有给我打电话。",
+            "她跟我分手并且没有给我打电话。",
+            "她和我分手并且没有给我打电话。"
+          ],
+          displayAnswer: "她跟我分手了，并且没有给我打电话。",
+          explanationZh: "“分手”是离合词（不及物动词），不能直接带宾语“我”，必须用介词结构“跟/和某人分手”。",
+          explanationEn: "'分手' (to break up) is a separable/intransitive verb and cannot take a direct object ('我'); use the structure '跟/和 + someone + 分手'."
+        },
+        {
+          id: "cb3",
+          faulty: "这种感人的事不但有，还并且不少。",
+          acceptedAnswers: [
+            "这种感人的事不但有，并且还不少。",
+            "这种感人的事不但有，并且不少。"
+          ],
+          displayAnswer: "这种感人的事不但有，并且还不少。",
+          explanationZh: "关联词语序错误。递进复句中“并且”应放在副词“还”的前面，构成“不但……，并且还……”，不能说“还并且”。",
+          explanationEn: "Incorrect correlative conjunction word order. '并且' must precede the adverb '还' ('并且还'), never '还并且'."
+        },
+        {
+          id: "cb4",
+          faulty: "虽说房间是小一点儿，并且却很干净。",
+          acceptedAnswers: [
+            "虽说房间是小一点儿，但是却很干净。",
+            "虽说房间是小一点儿，可是却很干净。",
+            "虽说房间小一点儿，但是却很干净。",
+            "虽说房间小一点儿，但是很干净。"
+          ],
+          displayAnswer: "虽说房间是小一点儿，但是却很干净。",
+          explanationZh: "逻辑关系与关联词误用。前半句用“虽说”表示让步转折关系，后半句不能用表示递进的“并且”，应改用表示转折的“但是”或“可是”。",
+          explanationEn: "Mismatch of logical conjunctions. '虽说' (although) introduces a concessive/adversative clause, so the second clause requires '但是' or '可是' (but), not the progressive '并且'."
+        }
+      ]
+    };
+
+    // 状态记录：连词成句的已选词索引
+    const selectedWordIndices = {
+      rb1: [],
+      rb2: [],
+      rb3: [],
+      rb4: []
+    };
+
+    // 状态记录：每道客观题的批改结果 (null | true | false)
+    const gradingResults = {
+      rb1: null, rb2: null, rb3: null, rb4: null,
+      cb1: null, cb2: null, cb3: null, cb4: null
+    };
+
+    // 2. 初始化渲染所有练习题
+    function renderExercises() {
+      // 渲染：并 - 模仿造句
+      const ibContainer = document.getElementById("imitation-bing-container");
+      ibContainer.innerHTML = exerciseData.imitationBing.map((item, idx) => `
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sage-200/90 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-forest-600 bg-sage-100 px-2.5 py-0.5 rounded-md mr-2">示范 ${idx + 1}</span>
+              <span class="font-semibold text-sage-900">${item.model}</span>
+              <p class="en-text text-xs text-sage-500 font-en mt-1 pl-14">${item.modelEn}</p>
+            </div>
+            <button onclick="toggleSample('${item.id}')" class="self-start sm:self-center px-3 py-1.5 rounded-xl text-xs font-semibold bg-sage-100 hover:bg-sage-200 text-forest-700 transition shrink-0 cursor-pointer">
+              查看参考范例
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <input type="text" id="${item.id}-part1" placeholder="${item.placeholder1}"
+              class="flex-1 min-w-[160px] px-3.5 py-2 rounded-xl border border-sage-300 bg-cream-50/60 text-sm focus:outline-none focus:border-forest-500 focus:bg-white transition" />
+            <span class="font-bold text-forest-700 bg-sage-100 px-3 py-1.5 rounded-xl border border-sage-200">${item.connector}</span>
+            <input type="text" id="${item.id}-part2" placeholder="${item.placeholder2}"
+              class="flex-1 min-w-[180px] px-3.5 py-2 rounded-xl border border-sage-300 bg-cream-50/60 text-sm focus:outline-none focus:border-forest-500 focus:bg-white transition" />
+            <span class="font-bold text-sage-700">。</span>
+          </div>
+
+          <div id="${item.id}-sample" class="hidden bg-sage-50 rounded-xl p-3.5 border border-sage-200 text-sm space-y-1">
+            <p class="text-forest-700 font-semibold">✨ 参考范例：${item.sampleAnswer}</p>
+            <p class="en-text text-xs text-sage-600 font-en">${item.sampleEn}</p>
+            <p class="text-xs text-sage-700 pt-1">${item.tip}</p>
+          </div>
+        </div>
+      `).join("");
+
+      // 渲染：并 - 连词成句
+      const rbContainer = document.getElementById("reorder-bing-container");
+      rbContainer.innerHTML = exerciseData.reorderBing.map((item, idx) => `
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sage-200/90 space-y-3" id="card-${item.id}">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-bold text-forest-700">第 ${idx + 1} 题</span>
+            <div class="flex items-center gap-2">
+              <button onclick="clearWordSelection('${item.id}')" class="px-2.5 py-1 rounded-lg text-xs font-medium text-sage-600 hover:bg-sage-100 transition cursor-pointer">
+                清空重选
+              </button>
+              <button onclick="checkReorderSingle('${item.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-forest-500 hover:bg-forest-600 text-white transition cursor-pointer">
+                核对此题
+              </button>
+            </div>
+          </div>
+
+          <!-- 可点击词语胶囊 -->
+          <div class="flex flex-wrap gap-2" id="chips-${item.id}">
+            ${item.words.map((w, wIdx) => `
+              <button type="button" id="chip-${item.id}-${wIdx}" onclick="toggleWordChip('${item.id}', ${wIdx})"
+                class="px-3 py-1.5 rounded-xl text-sm font-medium bg-sage-100 text-forest-800 border border-sage-300 hover:bg-sage-200 active:scale-95 transition cursor-pointer select-none">
+                ${w}
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- 句子输入框 -->
+          <div>
+            <input type="text" id="input-${item.id}" placeholder="点击上方词语卡片组合句子，或直接在此输入完整句子..."
+              class="w-full px-4 py-2.5 rounded-xl border border-sage-300 bg-cream-50/50 text-sm sm:text-base text-sage-900 focus:outline-none focus:border-forest-500 focus:bg-white transition" />
+          </div>
+
+          <!-- 批改反馈区 -->
+          <div id="feedback-${item.id}" class="hidden rounded-xl p-3.5 text-sm space-y-1"></div>
+        </div>
+      `).join("");
+
+      // 渲染：并且 - 模仿造句
+      const ibqContainer = document.getElementById("imitation-bingqie-container");
+      ibqContainer.innerHTML = exerciseData.imitationBingqie.map((item, idx) => `
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sage-200/90 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-forest-600 bg-sage-100 px-2.5 py-0.5 rounded-md mr-2">示范 ${idx + 1}</span>
+              <span class="font-semibold text-sage-900">${item.model}</span>
+              <p class="en-text text-xs text-sage-500 font-en mt-1 pl-14">${item.modelEn}</p>
+            </div>
+            <button onclick="toggleSample('${item.id}')" class="self-start sm:self-center px-3 py-1.5 rounded-xl text-xs font-semibold bg-sage-100 hover:bg-sage-200 text-forest-700 transition shrink-0 cursor-pointer">
+              查看参考范例
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            ${item.prefixConnector ? `
+              <input type="text" id="${item.id}-part0" placeholder="${item.placeholder0}"
+                class="w-28 sm:w-32 px-3 py-2 rounded-xl border border-sage-300 bg-cream-50/60 text-sm focus:outline-none focus:border-forest-500 focus:bg-white transition" />
+              <span class="font-bold text-forest-700 bg-sage-100 px-3 py-1.5 rounded-xl border border-sage-200">${item.prefixConnector}</span>
+            ` : ""}
+            <input type="text" id="${item.id}-part1" placeholder="${item.placeholder1}"
+              class="flex-1 min-w-[160px] px-3.5 py-2 rounded-xl border border-sage-300 bg-cream-50/60 text-sm focus:outline-none focus:border-forest-500 focus:bg-white transition" />
+            <span class="font-bold text-forest-700 bg-sage-100 px-3 py-1.5 rounded-xl border border-sage-200">${item.connector}</span>
+            <input type="text" id="${item.id}-part2" placeholder="${item.placeholder2}"
+              class="flex-1 min-w-[180px] px-3.5 py-2 rounded-xl border border-sage-300 bg-cream-50/60 text-sm focus:outline-none focus:border-forest-500 focus:bg-white transition" />
+            <span class="font-bold text-sage-700">。</span>
+          </div>
+
+          <div id="${item.id}-sample" class="hidden bg-sage-50 rounded-xl p-3.5 border border-sage-200 text-sm space-y-1">
+            <p class="text-forest-700 font-semibold">✨ 参考范例：${item.sampleAnswer}</p>
+            <p class="en-text text-xs text-sage-600 font-en">${item.sampleEn}</p>
+            <p class="text-xs text-sage-700 pt-1">${item.tip}</p>
+          </div>
+        </div>
+      `).join("");
+
+      // 渲染：并且 - 修改病句
+      const cbContainer = document.getElementById("correction-bingqie-container");
+      cbContainer.innerHTML = exerciseData.correctionBingqie.map((item, idx) => `
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-sage-200/90 space-y-3" id="card-${item.id}">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-bold text-forest-700">第 ${idx + 1} 题</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-medium">原病句</span>
+              <span class="text-sm sm:text-base font-medium text-sage-800 line-through decoration-rose-400">${item.faulty}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="resetFaultyInput('${item.id}', '${item.faulty}')" class="px-2.5 py-1 rounded-lg text-xs font-medium text-sage-600 hover:bg-sage-100 transition cursor-pointer">
+                还原原句
+              </button>
+              <button onclick="checkCorrectionSingle('${item.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-forest-500 hover:bg-forest-600 text-white transition cursor-pointer">
+                核对此题
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <input type="text" id="input-${item.id}" value="${item.faulty}"
+              class="w-full px-4 py-2.5 rounded-xl border border-sage-300 bg-cream-50/50 text-sm sm:text-base text-sage-900 focus:outline-none focus:border-forest-500 focus:bg-white transition" />
+          </div>
+
+          <div id="feedback-${item.id}" class="hidden rounded-xl p-3.5 text-sm space-y-1"></div>
+        </div>
+      `).join("");
+    }
+
+    // 3. 词语胶囊点选逻辑（连词成句辅助）
+    function toggleWordChip(qId, wordIdx) {
+      const item = exerciseData.reorderBing.find(q => q.id === qId);
+      if (!item) return;
+
+      const selectedList = selectedWordIndices[qId];
+      const pos = selectedList.indexOf(wordIdx);
+      const chipEl = document.getElementById(`chip-${qId}-${wordIdx}`);
+
+      if (pos === -1) {
+        // 选中词块
+        selectedList.push(wordIdx);
+        chipEl.classList.remove("bg-sage-100", "text-forest-800", "border-sage-300");
+        chipEl.classList.add("bg-forest-500", "text-white", "border-forest-600", "opacity-75");
+      } else {
+        // 取消选中词块
+        selectedList.splice(pos, 1);
+        chipEl.classList.remove("bg-forest-500", "text-white", "border-forest-600", "opacity-75");
+        chipEl.classList.add("bg-sage-100", "text-forest-800", "border-sage-300");
+      }
+
+      // 拼接同步到输入框
+      const inputEl = document.getElementById(`input-${qId}`);
+      inputEl.value = selectedList.map(i => item.words[i]).join("");
+    }
+
+    function clearWordSelection(qId) {
+      const item = exerciseData.reorderBing.find(q => q.id === qId);
+      if (!item) return;
+      selectedWordIndices[qId] = [];
+      item.words.forEach((_, idx) => {
+        const chipEl = document.getElementById(`chip-${qId}-${idx}`);
+        chipEl.classList.remove("bg-forest-500", "text-white", "border-forest-600", "opacity-75");
+        chipEl.classList.add("bg-sage-100", "text-forest-800", "border-sage-300");
+      });
+      document.getElementById(`input-${qId}`).value = "";
+      const fbEl = document.getElementById(`feedback-${qId}`);
+      fbEl.classList.add("hidden");
+      gradingResults[qId] = null;
+      updateScoreBoard();
+    }
+
+    function resetFaultyInput(qId, originalText) {
+      document.getElementById(`input-${qId}`).value = originalText;
+      const fbEl = document.getElementById(`feedback-${qId}`);
+      fbEl.classList.add("hidden");
+      gradingResults[qId] = null;
+      updateScoreBoard();
+    }
+
+    // 4. 文本标准化比对函数（忽略中英文标点符号及空格差异）
+    function normalizeChineseSentence(str) {
+      return str
+        .trim()
+        .replace(/[\s，,。\.！!？?、；;：:“”""''（）\(\)]/g, "");
+    }
+
+    // 5. 单题自动批改：连词成句
+    function checkReorderSingle(qId, silent = false) {
+      const item = exerciseData.reorderBing.find(q => q.id === qId);
+      const userRaw = document.getElementById(`input-${qId}`).value.trim();
+      const fbEl = document.getElementById(`feedback-${qId}`);
+
+      if (!userRaw) {
+        if (!silent) showToast("请先输入或点击词块组成句子再核对哦！", "📝");
+        fbEl.classList.remove("hidden");
+        fbEl.className = "rounded-xl p-3.5 text-sm space-y-1 bg-amber-50 border border-amber-200 text-amber-900";
+        fbEl.innerHTML = `<p class="font-semibold">⚠️ 尚未作答。参考答案：<span class="text-forest-700">${item.displayAnswer}</span></p>
+                          <p class="en-text text-xs text-sage-600 font-en">${item.enTranslation}</p>
+                          <p class="text-xs text-sage-700 pt-1">💡 解析：${item.explanation}</p>`;
+        gradingResults[qId] = false;
+        updateScoreBoard();
+        return;
+      }
+
+      const normUser = normalizeChineseSentence(userRaw);
+      const isCorrect = item.acceptedAnswers.some(ans => normalizeChineseSentence(ans) === normUser);
+
+      gradingResults[qId] = isCorrect;
+      fbEl.classList.remove("hidden");
+
+      if (isCorrect) {
+        fbEl.className = "rounded-xl p-3.5 text-sm space-y-1 bg-emerald-50 border border-emerald-200 text-emerald-900";
+        fbEl.innerHTML = `
+          <p class="font-bold text-emerald-700">✅ 回答正确！太棒了！</p>
+          <p class="text-sage-800">标准句式：<span class="font-semibold">${item.displayAnswer}</span></p>
+          <p class="en-text text-xs text-sage-600 font-en">${item.enTranslation}</p>
+          <p class="text-xs text-sage-700 pt-1">💡 语法解析：${item.explanation}</p>
+        `;
+      } else {
+        fbEl.className = "rounded-xl p-3.5 text-sm space-y-1 bg-rose-50 border border-rose-200 text-rose-900";
+        fbEl.innerHTML = `
+          <p class="font-bold text-rose-700">❌ 语序还需要调整一下哦</p>
+          <p class="text-sage-900">参考答案：<span class="font-bold text-forest-700">${item.displayAnswer}</span></p>
+          <p class="en-text text-xs text-sage-600 font-en">${item.enTranslation}</p>
+          <p class="text-xs text-sage-700 pt-1">💡 语法解析：${item.explanation}</p>
+        `;
+      }
+      updateScoreBoard();
+    }
+
+    // 6. 单题自动批改：修改病句
+    function checkCorrectionSingle(qId, silent = false) {
+      const item = exerciseData.correctionBingqie.find(q => q.id === qId);
+      const userRaw = document.getElementById(`input-${qId}`).value.trim();
+      const fbEl = document.getElementById(`feedback-${qId}`);
+
+      const normUser = normalizeChineseSentence(userRaw);
+      const normFaulty = normalizeChineseSentence(item.faulty);
+
+      if (!userRaw || normUser === normFaulty) {
+        if (!silent) showToast("请先在输入框中修改病句后再点击核对！", "✏️");
+        fbEl.classList.remove("hidden");
+        fbEl.className = "rounded-xl p-3.5 text-sm space-y-1 bg-amber-50 border border-amber-200 text-amber-900";
+        fbEl.innerHTML = `
+          <p class="font-bold">⚠️ 句子尚未修改或与原病句相同</p>
+          <p class="text-sage-900">参考答案：<span class="font-bold text-forest-700">${item.displayAnswer}</span></p>
+          <p class="text-xs text-sage-800 pt-1">💡 病因解析：${item.explanationZh}</p>
+          <p class="en-text text-xs text-sage-600 font-en">${item.explanationEn}</p>
+        `;
+        gradingResults[qId] = false;
+        updateScoreBoard();
+        return;
+      }
+
+      const isCorrect = item.acceptedAnswers.some(ans => normalizeChineseSentence(ans) === normUser);
+      gradingResults[qId] = isCorrect;
+      fbEl.classList.remove("hidden");
+
+      if (isCorrect) {
+        fbEl.className = "rounded-xl p-3.5 text-sm space-y-1 bg-emerald-50 border border-emerald-200 text-emerald-900";
+        fbEl.innerHTML = `
+          <p class="font-bold text-emerald-700">✅ 修改正确！语法非常准确！</p>
+          <p class="text-sage-800">参考答案：<span class="font-semibold">${item.displayAnswer}</span></p>
+          <p class="text-xs text-sage-700 pt-1">💡 病因解析：${item.explanationZh}</p>
+          <p class="en-text text-xs text-sage-600 font-en">${item.explanationEn}</p>
+        `;
+      } else {
+        fbEl.className = "rounded-xl p-3.5 text-sm space-y-1 bg-rose-50 border border-rose-200 text-rose-900";
+        fbEl.innerHTML = `
+          <p class="font-bold text-rose-700">❌ 还有一点小问题，请对比参考答案</p>
+          <p class="text-sage-900">参考答案：<span class="font-bold text-forest-700">${item.displayAnswer}</span></p>
+          <p class="text-xs text-sage-800 pt-1">💡 病因解析：${item.explanationZh}</p>
+          <p class="en-text text-xs text-sage-600 font-en">${item.explanationEn}</p>
+        `;
+      }
+      updateScoreBoard();
+    }
+
+    // 7. 展开/收起模仿造句参考范例
+    function toggleSample(sampleId) {
+      const el = document.getElementById(`${sampleId}-sample`);
+      el.classList.toggle("hidden");
+    }
+
+    // 8. 一键批改全部练习
+    function gradeAllExercises() {
+      exerciseData.reorderBing.forEach(item => checkReorderSingle(item.id, true));
+      exerciseData.correctionBingqie.forEach(item => checkCorrectionSingle(item.id, true));
+      // 同时展开所有模仿造句的参考范例供学生对照
+      exerciseData.imitationBing.forEach(item => {
+        document.getElementById(`${item.id}-sample`).classList.remove("hidden");
+      });
+      exerciseData.imitationBingqie.forEach(item => {
+        document.getElementById(`${item.id}-sample`).classList.remove("hidden");
+      });
+
+      const correctCount = Object.values(gradingResults).filter(v => v === true).length;
+      showToast(`批改完成！客观题答对 ${correctCount} / 8 题，造句范例已全部展开。`, "🎉");
+    }
+
+    // 9. 重置全部练习
+    function resetAllExercises() {
+      exerciseData.reorderBing.forEach(item => clearWordSelection(item.id));
+      exerciseData.correctionBingqie.forEach(item => resetFaultyInput(item.id, item.faulty));
+      [...exerciseData.imitationBing, ...exerciseData.imitationBingqie].forEach(item => {
+        const p0 = document.getElementById(`${item.id}-part0`);
+        const p1 = document.getElementById(`${item.id}-part1`);
+        const p2 = document.getElementById(`${item.id}-part2`);
+        if (p0) p0.value = "";
+        if (p1) p1.value = "";
+        if (p2) p2.value = "";
+        document.getElementById(`${item.id}-sample`).classList.add("hidden");
+      });
+      showToast("所有练习已重置，可以重新开始作答！", "🌿");
+    }
+
+    // 10. 更新得分统计
+    function updateScoreBoard() {
+      const values = Object.values(gradingResults);
+      const total = values.length; // 8道客观批改题
+      const correct = values.filter(v => v === true).length;
+      const accuracy = Math.round((correct / total) * 100);
+
+      document.getElementById("scoreDisplay").textContent = `${correct} / ${total} 题`;
+      document.getElementById("accuracyCircle").textContent = `${accuracy}%`;
+
+      const badge = document.getElementById("navScoreBadge");
+      if (values.some(v => v !== null)) {
+        badge.classList.remove("hidden");
+        badge.textContent = `${accuracy}%`;
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    // 11. 主导航标签切换
+    function switchTab(tabName) {
+      const tabs = ["explain", "compare", "practice"];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.classList.add("bg-forest-500", "text-white", "shadow-sm");
+          btn.classList.remove("text-sage-700", "hover:text-forest-700");
+        } else {
+          panel.classList.add("hidden");
+          btn.classList.remove("bg-forest-500", "text-white", "shadow-sm");
+          btn.classList.add("text-sage-700", "hover:text-forest-700");
+        }
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // 12. 练习板块过滤（全部 / 并 / 并且）
+    function filterPractice(group) {
+      const bingGroup = document.getElementById("practice-group-bing");
+      const bingqieGroup = document.getElementById("practice-group-bingqie");
+
+      ["all", "bing", "bingqie"].forEach(id => {
+        const btn = document.getElementById(`pfilter-${id}`);
+        if (id === group) {
+          btn.className = "pfilter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-forest-500 text-white transition cursor-pointer";
+        } else {
+          btn.className = "pfilter-btn px-4 py-1.5 rounded-full text-sm font-semibold bg-sage-100 text-sage-700 hover:bg-sage-200 transition cursor-pointer";
+        }
+      });
+
+      if (group === "all") {
+        bingGroup.classList.remove("hidden");
+        bingqieGroup.classList.remove("hidden");
+      } else if (group === "bing") {
+        bingGroup.classList.remove("hidden");
+        bingqieGroup.classList.add("hidden");
+      } else {
+        bingGroup.classList.add("hidden");
+        bingqieGroup.classList.remove("hidden");
+      }
+    }
+
+    // 13. 中英双语显示切换
+    let showEnglish = true;
+    function toggleEnglish() {
+      showEnglish = !showEnglish;
+      document.body.classList.toggle("hide-en", !showEnglish);
+      document.getElementById("toggleEnLabel").textContent = showEnglish ? "中英双语：开" : "中英双语：关";
+      document.getElementById("toggleEnBtnMobile").textContent = showEnglish ? "隐藏英文" : "显示英文";
+      showToast(showEnglish ? "已开启中英双语对照" : "已切换为纯中文教学模式", "🌐");
+    }
+
+    // 14. 轻提示消息框
+    let toastTimer = null;
+    function showToast(msg, icon = "🌿") {
+      const banner = document.getElementById("toastBanner");
+      document.getElementById("toastMessage").textContent = msg;
+      document.getElementById("toastIcon").textContent = icon;
+      banner.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 3000);
+    }
+
+    // 页面加载完成初始化
+    window.addEventListener("DOMContentLoaded", () => {
+      renderExercises();
+    });
+  </script>
+</body>
+</html>
